@@ -1,18 +1,124 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-EC">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BusMetrics · Que su bus no se quede botado en plena ruta</title>
-<meta name="description" content="Hecho en Cuenca. El celular del chofer cuenta los kilómetros y BusMetrics le avisa qué pieza del bus revisar antes de que se dañe. Reserve su lugar como flota fundadora.">
+<title>BusMetrics | Mantenimiento predictivo para buses en Cuenca</title>
+<meta name="description" content="El celular del chofer cuenta los kilómetros y BusMetrics le avisa qué pieza del bus revisar antes de que se dañe. Hecho en Cuenca. Reserve su lugar.">
+<link rel="canonical" href="https://busmetricsweb.vercel.app/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="BusMetrics">
+<meta name="theme-color" content="#C8102E">
+<meta name="geo.region" content="EC-A">
+<meta name="geo.placename" content="Cuenca">
+<!-- Google Search Console: pegue aquí la etiqueta de verificación -->
+<!-- <meta name="google-site-verification" content="CODIGO"> -->
+
+<!-- Vista previa al compartir (WhatsApp, Facebook, LinkedIn) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BusMetrics">
+<meta property="og:locale" content="es_EC">
+<meta property="og:url" content="https://busmetricsweb.vercel.app/">
+<meta property="og:title" content="BusMetrics | Mantenimiento predictivo para buses en Cuenca">
+<meta property="og:description" content="El celular del chofer cuenta los kilómetros y BusMetrics le avisa qué pieza del bus revisar antes de que se dañe. Hecho en Cuenca. Reserve su lugar.">
+<meta property="og:image" content="https://busmetricsweb.vercel.app/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BusMetrics: que su bus no se quede botado en plena ruta">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BusMetrics | Mantenimiento predictivo para buses en Cuenca">
+<meta name="twitter:description" content="El celular del chofer cuenta los kilómetros y BusMetrics le avisa qué pieza del bus revisar antes de que se dañe. Hecho en Cuenca. Reserve su lugar.">
+<meta name="twitter:image" content="https://busmetricsweb.vercel.app/assets/og-image.png">
+
+<!-- Íconos -->
+<link rel="icon" href="assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://busmetricsweb.vercel.app/#organizacion",
+   "name": "BusMetrics",
+   "url": "https://busmetricsweb.vercel.app/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://busmetricsweb.vercel.app/assets/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "email": "fermarhug@gmail.com",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "ventas",
+    "telephone": "+593983113942",
+    "availableLanguage": "es",
+    "areaServed": "EC"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Cuenca",
+    "addressRegion": "Azuay",
+    "addressCountry": "EC"
+   },
+   "sameAs": [
+    "https://github.com/MHFERNANDO/BusMetricsWeb"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://busmetricsweb.vercel.app/#sitio",
+   "url": "https://busmetricsweb.vercel.app/",
+   "name": "BusMetrics",
+   "inLanguage": "es-EC",
+   "publisher": {
+    "@id": "https://busmetricsweb.vercel.app/#organizacion"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "BusMetrics",
+   "url": "https://busmetricsweb.vercel.app/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Android, Web",
+   "description": "Mantenimiento predictivo para buses urbanos: el celular del chofer cuenta los kilómetros por GPS, el chofer reporta fallas con un toque y el dueño ve qué pieza revisar antes de que se dañe.",
+   "inLanguage": "es-EC",
+   "publisher": {
+    "@id": "https://busmetricsweb.vercel.app/#organizacion"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "Cuenca"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "50.00",
+    "priceCurrency": "USD",
+    "url": "https://busmetricsweb.vercel.app/pages/precios.html",
+    "description": "$50 al mes por bus. Para las primeras flotas, el primer mes cuesta $20 por bus.",
+    "priceSpecification": {
+     "@type": "UnitPriceSpecification",
+     "price": "50.00",
+     "priceCurrency": "USD",
+     "unitText": "bus al mes"
+    }
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="BusMetrics"></a>
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="BusMetrics" width="1900" height="340"></a>
   <nav aria-label="Principal"><ul>
     <li class="hide-sm"><a class="link" href="#como">Cómo funciona</a></li>
     <li class="hide-sm"><a class="link" data-page="prototipo" href="pages/prototipo.html">Demo</a></li>
@@ -155,9 +261,9 @@
 <!-- NOSOTROS -->
 <section class="us"><div class="wrap us-grid">
   <div class="polaroids">
-    <figure class="pol p1"><div class="pol-img"><img src="assets/fotos/fernando.jpg" alt="Fernando Martínez" onerror="this.remove()"><span>F</span></div><figcaption>Fernando</figcaption></figure>
-    <figure class="pol p2"><div class="pol-img"><img src="assets/fotos/israel.jpg" alt="Israel Orellana" onerror="this.remove()"><span>I</span></div><figcaption>Israel</figcaption></figure>
-    <figure class="pol p3"><div class="pol-img"><img src="assets/fotos/mateo.jpg" alt="Mateo Molina" onerror="this.remove()"><span>M</span></div><figcaption>Mateo</figcaption></figure>
+    <figure class="pol p1"><div class="pol-img"><img src="assets/fotos/fernando.jpg" alt="Fernando Martínez" loading="lazy" onerror="this.remove()"><span>F</span></div><figcaption>Fernando</figcaption></figure>
+    <figure class="pol p2"><div class="pol-img"><img src="assets/fotos/israel.jpg" alt="Israel Orellana" loading="lazy" onerror="this.remove()"><span>I</span></div><figcaption>Israel</figcaption></figure>
+    <figure class="pol p3"><div class="pol-img"><img src="assets/fotos/mateo.jpg" alt="Mateo Molina" loading="lazy" onerror="this.remove()"><span>M</span></div><figcaption>Mateo</figcaption></figure>
   </div>
   <div class="letter">
     <h2>Quiénes somos</h2>
@@ -211,7 +317,7 @@
 </main>
 
 <footer><div class="wrap foot">
-  <div><img src="assets/logo.svg" alt="BusMetrics" class="foot-logo"><p>Cuenca, Ecuador.</p></div>
+  <div><img src="assets/logo.svg" alt="BusMetrics" class="foot-logo" width="1900" height="340" loading="lazy"><p>Cuenca, Ecuador.</p></div>
   <div><h3>BusMetrics</h3><a href="#como">Cómo funciona</a><a href="pages/prototipo.html">Demo</a><a href="pages/precios.html">Precios</a></div>
   <div><h3>Para los curiosos</h3><a href="pages/diagnostico.html">Los datos que revisamos</a><a href="pages/modelo.html">Cómo calculamos el riesgo</a><a href="pages/equipo.html">Nosotros</a></div>
 </div></footer>

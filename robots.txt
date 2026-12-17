@@ -1,0 +1,5 @@
+# BusMetrics: todo el sitio se puede indexar
+User-agent: *
+Allow: /
+
+Sitemap: https://busmetricsweb.vercel.app/sitemap.xml
