@@ -1,33 +1,34 @@
 <!DOCTYPE html><html lang="es-EC"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cómo calculamos el riesgo: Weibull y Bayes | BusMetrics</title>
-<meta name="description" content="Así estima BusMetrics la probabilidad de falla de frenos, válvulas, embrague y llantas: desgaste por kilómetros (Weibull) y reportes del chofer (Bayes).">
+<title>Riesgo de falla: modelo de Weibull y Bayes | BusMetrics</title>
+<meta name="description" content="Cómo estima BusMetrics el riesgo de falla de frenos, válvulas, embrague y neumáticos con la distribución de Weibull y la inferencia bayesiana.">
 <link rel="canonical" href="https://busmetricsweb.vercel.app/pages/modelo.html">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="BusMetrics">
 <meta name="theme-color" content="#C8102E">
 <meta name="geo.region" content="EC-A">
 <meta name="geo.placename" content="Cuenca">
-<!-- Google Search Console: pegue aquí la etiqueta de verificación -->
-<!-- <meta name="google-site-verification" content="CODIGO"> -->
+<meta name="format-detection" content="telephone=no">
 
-<!-- Vista previa al compartir (WhatsApp, Facebook, LinkedIn) -->
+<!-- Vista previa al compartir (WhatsApp, Facebook, LinkedIn, X) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BusMetrics">
 <meta property="og:locale" content="es_EC">
 <meta property="og:url" content="https://busmetricsweb.vercel.app/pages/modelo.html">
-<meta property="og:title" content="Cómo calculamos el riesgo: Weibull y Bayes | BusMetrics">
-<meta property="og:description" content="Así estima BusMetrics la probabilidad de falla de frenos, válvulas, embrague y llantas: desgaste por kilómetros (Weibull) y reportes del chofer (Bayes).">
+<meta property="og:title" content="Riesgo de falla: modelo de Weibull y Bayes | BusMetrics">
+<meta property="og:description" content="Cómo estima BusMetrics el riesgo de falla de frenos, válvulas, embrague y neumáticos con la distribución de Weibull y la inferencia bayesiana.">
 <meta property="og:image" content="https://busmetricsweb.vercel.app/assets/og-image.png">
+<meta property="og:image:secure_url" content="https://busmetricsweb.vercel.app/assets/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="BusMetrics: que su bus no se quede botado en plena ruta">
+<meta property="og:image:alt" content="BusMetrics: evite que sus buses se queden varados en plena ruta">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cómo calculamos el riesgo: Weibull y Bayes | BusMetrics">
-<meta name="twitter:description" content="Así estima BusMetrics la probabilidad de falla de frenos, válvulas, embrague y llantas: desgaste por kilómetros (Weibull) y reportes del chofer (Bayes).">
+<meta name="twitter:title" content="Riesgo de falla: modelo de Weibull y Bayes | BusMetrics">
+<meta name="twitter:description" content="Cómo estima BusMetrics el riesgo de falla de frenos, válvulas, embrague y neumáticos con la distribución de Weibull y la inferencia bayesiana.">
 <meta name="twitter:image" content="https://busmetricsweb.vercel.app/assets/og-image.png">
+<meta name="twitter:image:alt" content="BusMetrics: evite que sus buses se queden varados en plena ruta">
 
 <!-- Íconos -->
 <link rel="icon" href="../assets/favicon.ico" sizes="32x32">
@@ -54,7 +55,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Cómo calculamos el riesgo",
+     "name": "Modelo estadístico",
      "item": "https://busmetricsweb.vercel.app/pages/modelo.html"
     }
    ]
@@ -67,26 +68,26 @@
   <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="BusMetrics" width="1900" height="340"></a>
   <nav aria-label="Principal"><ul>
     <li class="hide-sm"><a class="link" href="../index.html#como">Cómo funciona</a></li>
-    <li class="hide-sm"><a class="link" data-page="prototipo" href="prototipo.html">Demo</a></li>
+    <li class="hide-sm"><a class="link" data-page="prototipo" href="prototipo.html">Demostración</a></li>
     <li class="hide-sm"><a class="link" data-page="precios" href="precios.html">Precios</a></li>
-    <li><a class="nav-cta" href="precios.html#reservar">Reservar mi lugar</a></li>
+    <li><a class="nav-cta" href="precios.html#reservar">Solicitar acceso</a></li>
   </ul></nav>
 </div></header>
-<div class="page-head"><div class="wrap"><h1>Cómo calculamos el riesgo</h1><p>Para los que les gustan los números: usamos dos herramientas de estadística. Una mide el desgaste por kilómetros y la otra ajusta el riesgo cuando el chofer avisa que algo suena raro.</p></div></div><main>
-<section><div class="wrap"><h2>Paso 1: el desgaste por kilómetros (Weibull)</h2>
+<div class="page-head"><div class="wrap"><h1>Cómo calculamos el riesgo de falla</h1><p>El sistema combina dos métodos estadísticos: la distribución de Weibull, que estima el desgaste según los kilómetros recorridos, y la inferencia bayesiana, que ajusta ese riesgo cuando el conductor reporta un síntoma.</p></div></div><main>
+<section><div class="wrap"><h2>Paso 1: desgaste por kilometraje (Weibull)</h2>
 <p class="lead">Estima la probabilidad de que una pieza ya haya fallado según los km acumulados desde su último cambio.</p>
 <div class="formula">F(t) = 1 − e<sup>−(t/η)<sup>β</sup></sup> &nbsp;&nbsp; R(t) = e<sup>−(t/η)<sup>β</sup></sup></div>
 <div class="grid"><div class="card"><h3>t = 14,500 km</h3><p>Uso acumulado medido por GPS (frenos de BUS-01).</p></div>
 <div class="card"><h3>β = 2.4</h3><p>Forma. Al ser mayor que 1, indica desgaste progresivo, no fallo aleatorio.</p></div>
 <div class="card"><h3>η = 16,000 km</h3><p>Vida característica: el km donde habrá fallado el 63.2% de las piezas.</p></div></div>
 <ol class="steps"><li>t/η = 14,500 / 16,000 = 0.90625</li><li>(0.90625)<sup>2.4</sup> = 0.7896</li><li>R(t) = e<sup>−0.7896</sup> = 0.4540</li><li>F(t) = 1 − 0.4540 = <b>0.546 (54.6%)</b>, que pasa a ser el prior de Bayes.</li></ol>
-<h2 style="margin-top:56px">Paso 2: lo que avisa el chofer (Bayes)</h2>
-<p class="lead">El chofer reporta vibración al frenar (síntoma S). El sistema combina el riesgo previo con la evidencia del taller.</p>
+<h2 style="margin-top:56px">Paso 2: reporte del conductor (Bayes)</h2>
+<p class="lead">El conductor reporta vibración al frenar (síntoma S). El sistema combina el riesgo previo con la evidencia histórica del taller.</p>
 <div class="formula">P(F|S) = P(S|F)·P(F) / [ P(S|F)·P(F) + P(S|¬F)·P(¬F) ]</div>
 <ol class="steps"><li>P(F) = 0.546, P(S|F) = 0.85, P(S|¬F) = 0.29</li><li>Verdaderos positivos: 0.85 × 0.546 = 0.4641</li><li>Falsos positivos: 0.29 × 0.454 = 0.1317</li><li>P(S) = 0.5958</li><li>P(F|S) = 0.4641 / 0.5958 = <b>0.779 (77.9%)</b></li></ol>
-<div class="card accent" style="margin-top:20px"><h3>¿Y qué hace el sistema?</h3><p>El riesgo sube de 54.6% a 77.9%. Como supera el umbral preventivo de 70%, el sistema ordena inspección antes del siguiente turno y evita una parada de $50 más 2 horas.</p></div>
-<h2 style="margin-top:56px">Pruebe con sus propios números</h2>
-<p class="lead">Cambie los parámetros y vea el riesgo base (Weibull) y el riesgo con síntoma (Bayes).</p>
+<div class="card accent" style="margin-top:20px"><h3>Decisión del sistema</h3><p>El riesgo aumenta de 54.6% a 77.9%. Al superar el umbral preventivo de 70%, el sistema recomienda la inspección antes del siguiente turno y evita una parada imprevista de $50 más 2 horas sin operación.</p></div>
+<h2 style="margin-top:56px">Calculadora</h2>
+<p class="lead">Modifique los parámetros para obtener el riesgo base (Weibull) y el riesgo con síntoma (Bayes).</p>
 <div class="calc" id="calc">
 <div><label for="c-t">t (km)</label><input id="c-t" type="number" value="14500"></div>
 <div><label for="c-b">β</label><input id="c-b" type="number" step="0.1" value="2.4"></div>
@@ -98,7 +99,7 @@
 </main>
 <footer><div class="wrap foot">
   <div><img src="../assets/logo.svg" alt="BusMetrics" class="foot-logo" width="1900" height="340" loading="lazy"><p>Cuenca, Ecuador.</p></div>
-  <div><h3>BusMetrics</h3><a href="../index.html#como">Cómo funciona</a><a href="prototipo.html">Demo</a><a href="precios.html">Precios</a></div>
-  <div><h3>Para los curiosos</h3><a href="diagnostico.html">Los datos que revisamos</a><a href="modelo.html">Cómo calculamos el riesgo</a><a href="equipo.html">Nosotros</a></div>
-</div></footer><script src="../js/main.js"></script>
+  <div><h3>BusMetrics</h3><a href="../index.html#como">Cómo funciona</a><a href="prototipo.html">Demostración</a><a href="precios.html">Precios</a></div>
+  <div><h3>Recursos</h3><a href="diagnostico.html">Análisis de datos</a><a href="modelo.html">Modelo estadístico</a><a href="mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a><a href="equipo.html">Quiénes somos</a></div>
+</div></footer><script src="../js/main.js" defer></script>
 </body></html>

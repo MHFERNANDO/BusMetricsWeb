@@ -1,33 +1,34 @@
 <!DOCTYPE html><html lang="es-EC"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo: pruebe el panel y la app del chofer | BusMetrics</title>
-<meta name="description" content="Sume kilómetros a un bus o reporte una falla como chofer, y mire cómo cambia el semáforo en el panel del dueño. Demo gratis, sin registrarse.">
+<title>Demostración interactiva del panel y la app | BusMetrics</title>
+<meta name="description" content="Pruebe el panel del propietario y la aplicación del conductor: sume kilómetros, reporte una falla y observe cómo cambia el estado de cada unidad.">
 <link rel="canonical" href="https://busmetricsweb.vercel.app/pages/prototipo.html">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="BusMetrics">
 <meta name="theme-color" content="#C8102E">
 <meta name="geo.region" content="EC-A">
 <meta name="geo.placename" content="Cuenca">
-<!-- Google Search Console: pegue aquí la etiqueta de verificación -->
-<!-- <meta name="google-site-verification" content="CODIGO"> -->
+<meta name="format-detection" content="telephone=no">
 
-<!-- Vista previa al compartir (WhatsApp, Facebook, LinkedIn) -->
+<!-- Vista previa al compartir (WhatsApp, Facebook, LinkedIn, X) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BusMetrics">
 <meta property="og:locale" content="es_EC">
 <meta property="og:url" content="https://busmetricsweb.vercel.app/pages/prototipo.html">
-<meta property="og:title" content="Demo: pruebe el panel y la app del chofer | BusMetrics">
-<meta property="og:description" content="Sume kilómetros a un bus o reporte una falla como chofer, y mire cómo cambia el semáforo en el panel del dueño. Demo gratis, sin registrarse.">
+<meta property="og:title" content="Demostración interactiva del panel y la app | BusMetrics">
+<meta property="og:description" content="Pruebe el panel del propietario y la aplicación del conductor: sume kilómetros, reporte una falla y observe cómo cambia el estado de cada unidad.">
 <meta property="og:image" content="https://busmetricsweb.vercel.app/assets/og-image.png">
+<meta property="og:image:secure_url" content="https://busmetricsweb.vercel.app/assets/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="BusMetrics: que su bus no se quede botado en plena ruta">
+<meta property="og:image:alt" content="BusMetrics: evite que sus buses se queden varados en plena ruta">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Demo: pruebe el panel y la app del chofer | BusMetrics">
-<meta name="twitter:description" content="Sume kilómetros a un bus o reporte una falla como chofer, y mire cómo cambia el semáforo en el panel del dueño. Demo gratis, sin registrarse.">
+<meta name="twitter:title" content="Demostración interactiva del panel y la app | BusMetrics">
+<meta name="twitter:description" content="Pruebe el panel del propietario y la aplicación del conductor: sume kilómetros, reporte una falla y observe cómo cambia el estado de cada unidad.">
 <meta name="twitter:image" content="https://busmetricsweb.vercel.app/assets/og-image.png">
+<meta name="twitter:image:alt" content="BusMetrics: evite que sus buses se queden varados en plena ruta">
 
 <!-- Íconos -->
 <link rel="icon" href="../assets/favicon.ico" sizes="32x32">
@@ -54,7 +55,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Demo",
+     "name": "Demostración",
      "item": "https://busmetricsweb.vercel.app/pages/prototipo.html"
     }
    ]
@@ -67,18 +68,18 @@
   <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="BusMetrics" width="1900" height="340"></a>
   <nav aria-label="Principal"><ul>
     <li class="hide-sm"><a class="link" href="../index.html#como">Cómo funciona</a></li>
-    <li class="hide-sm"><a class="link" data-page="prototipo" href="prototipo.html">Demo</a></li>
+    <li class="hide-sm"><a class="link" data-page="prototipo" href="prototipo.html">Demostración</a></li>
     <li class="hide-sm"><a class="link" data-page="precios" href="precios.html">Precios</a></li>
-    <li><a class="nav-cta" href="precios.html#reservar">Reservar mi lugar</a></li>
+    <li><a class="nav-cta" href="precios.html#reservar">Solicitar acceso</a></li>
   </ul></nav>
 </div></header>
-<div class="page-head"><div class="wrap"><h1>Juegue un rato con el demo</h1><p>A la izquierda está lo que usted vería como dueño. A la derecha, el celular del chofer. Súmele kilómetros a un bus o reporte una falla, y mire cómo cambia el color.</p></div></div><main>
+<div class="page-head"><div class="wrap"><h1>Demostración interactiva</h1><p>A la izquierda, el panel del propietario. A la derecha, la aplicación del conductor. Sume kilómetros a una unidad o reporte una falla y observe cómo cambia su estado.</p></div></div><main>
 <section><div class="wrap"><div class="panel">
-<div><h2>Lo que ve el dueño</h2><p class="lead">Toque un bus para ver cómo están sus piezas.</p>
+<div><h2>Panel del propietario</h2><p class="lead">Seleccione una unidad para ver el estado de sus piezas.</p>
 <div id="fleet"></div>
 <div class="card" id="inspector"></div></div>
-<div><h2>Lo que ve el chofer</h2><p class="lead">Aquí los kilómetros se suman solos con el GPS. Para el demo, use el botón.</p>
-<div class="phone"><div class="phone-in"><label for="p-bus">¿Qué bus maneja hoy?</label><select id="p-bus"></select>
+<div><h2>Aplicación del conductor</h2><p class="lead">En uso real, el GPS registra los kilómetros automáticamente. En esta demostración, utilice el botón.</p>
+<div class="phone"><div class="phone-in"><label for="p-bus">Unidad asignada</label><select id="p-bus"></select>
 <div class="odo" id="odo">0 km</div>
 <button class="rep km" id="p-add">Sumar 250 km</button>
 <button class="rep" data-rep="Vibración en frenos">Vibración en frenos</button>
@@ -87,12 +88,12 @@
 <button class="rep" data-rep="Todo normal">Todo normal</button>
 <div class="msg" id="p-msg" role="status"></div></div></div></div>
 </div>
-<div class="demo-cta"><div><h2>¿Se lo imagina con sus buses?</h2><p>Reserve su lugar y lo configuramos juntos.</p></div><a class="btn" href="precios.html#reservar">Reservar mi lugar</a></div>
+<div class="demo-cta"><div><h2>Implemente BusMetrics en su flota</h2><p>Solicite acceso anticipado y configuraremos el sistema junto con usted.</p></div><a class="btn" href="precios.html#reservar">Solicitar acceso</a></div>
 </div></section>
 </main>
 <footer><div class="wrap foot">
   <div><img src="../assets/logo.svg" alt="BusMetrics" class="foot-logo" width="1900" height="340" loading="lazy"><p>Cuenca, Ecuador.</p></div>
-  <div><h3>BusMetrics</h3><a href="../index.html#como">Cómo funciona</a><a href="prototipo.html">Demo</a><a href="precios.html">Precios</a></div>
-  <div><h3>Para los curiosos</h3><a href="diagnostico.html">Los datos que revisamos</a><a href="modelo.html">Cómo calculamos el riesgo</a><a href="equipo.html">Nosotros</a></div>
-</div></footer><script src="../js/main.js"></script>
+  <div><h3>BusMetrics</h3><a href="../index.html#como">Cómo funciona</a><a href="prototipo.html">Demostración</a><a href="precios.html">Precios</a></div>
+  <div><h3>Recursos</h3><a href="diagnostico.html">Análisis de datos</a><a href="modelo.html">Modelo estadístico</a><a href="mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a><a href="equipo.html">Quiénes somos</a></div>
+</div></footer><script src="../js/main.js" defer></script>
 </body></html>

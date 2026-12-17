@@ -45,7 +45,7 @@
   // ===== Botones de WhatsApp =====
   document.querySelectorAll('.js-wa').forEach(function(a){
     if(WHATSAPP){
-      a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hola, me interesa BusMetrics para mi flota.');
+      a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Buen día, me interesa conocer más sobre BusMetrics para mi flota.');
       a.target='_blank';a.rel='noopener';
     }
   });
@@ -59,7 +59,7 @@
     var ICON='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 2 6.7L3.2 29l7-2c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.5S23 3 16 3zm0 22.9c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.4S21.8 25.9 16 25.9zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>';
     var wrap=document.createElement('div');
     wrap.innerHTML=
-      '<div class="wa-tip" id="wa-tip">¿Tiene preguntas? Escríbanos, respondemos nosotros mismos.</div>'+
+      '<div class="wa-tip" id="wa-tip">¿Tiene consultas? Escríbanos y le responderemos personalmente.</div>'+
       '<button class="wa-fab" id="wa-fab" type="button" aria-label="Abrir chat de WhatsApp" aria-expanded="false" aria-controls="wa-box">'+ICON+'<span class="wa-badge" id="wa-badge">1</span></button>'+
       '<div class="wa-box" id="wa-box" role="dialog" aria-label="Chat con BusMetrics">'+
         '<div class="wa-head"><span class="wa-av"><img src="'+base+'assets/logo.svg" alt=""></span><div><b>BusMetrics</b><small>Fernando, Israel y Mateo</small></div><button class="wa-close" id="wa-close" type="button" aria-label="Cerrar chat">×</button></div>'+
@@ -92,12 +92,12 @@
     var btnWA=function(text,label){return '<a href="'+waURL(text)+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;background:#25D366;color:#fff;font-weight:700;padding:7px 12px;border-radius:999px;text-decoration:none">'+(label||'Seguir en WhatsApp')+'</a>';};
 
     var answers={
-      'cómo funciona':['Es bien sencillo: el chofer lleva la app en su celular y el GPS va contando los kilómetros solito.','Si algo suena raro, él toca un botón (por ejemplo "vibra al frenar") y a usted le llega el aviso de qué pieza revisar antes de que se dañe.','Si quiere verlo con sus propios ojos, puede probar el <a href="'+base+'pages/prototipo.html">demo aquí</a>.'],
-      'cuánto cuesta':['Se paga por bus. Para las primeras flotas: $20 por bus el primer mes y luego $50 al mes por cada bus.','Y ese precio no le sube mientras siga con nosotros. Una sola varada de un bus ya cuesta $50 más dos horas sin pasajes 😅'],
-      'ya está disponible':['Estamos arrancando con pocas flotas de Cuenca, para acompañar a cada una de cerca.','Las que reservan ahora entran primero y se quedan con el precio de lanzamiento. Reservar no cuesta nada.'],
-      'quiero reservar':['¡Qué bueno! 🙌 Escríbanos por WhatsApp y coordinamos con usted cuántos buses tiene y cuándo arrancamos.'+'<br>'+btnWA('Hola, quiero reservar un lugar en BusMetrics para mi flota.','Reservar por WhatsApp')]
+      'cómo funciona':['El conductor utiliza la aplicación en su celular y el GPS registra automáticamente los kilómetros de la unidad.','Si detecta una anomalía, la reporta con un toque (por ejemplo, "vibración al frenar") y usted recibe una alerta con la pieza que debe revisar antes de que falle.','Puede verlo en funcionamiento en nuestra <a href="'+base+'pages/prototipo.html">demostración interactiva</a>.'],
+      'cuánto cuesta':['El servicio se cobra por unidad. Para las primeras flotas: $20 por bus el primer mes y luego $50 mensuales por bus.','La tarifa se mantiene mientras continúe con el servicio. Como referencia, una sola parada imprevista cuesta alrededor de $50 más dos horas sin recaudación.'],
+      'ya está disponible':['Estamos iniciando con un número limitado de flotas en Cuenca para acompañar de cerca cada implementación.','Las flotas que envían su solicitud tienen prioridad y conservan la tarifa de lanzamiento. La solicitud no tiene costo.'],
+      'quiero reservar':['Con gusto. Escríbanos por WhatsApp y coordinaremos con usted los detalles de su flota y la fecha de inicio.'+'<br>'+btnWA('Buen día, deseo solicitar acceso anticipado a BusMetrics para mi flota.','Solicitar por WhatsApp')]
     };
-    var options=[['¿Cómo funciona?','cómo funciona'],['¿Cuánto cuesta?','cuánto cuesta'],['¿Ya está disponible?','ya está disponible'],['Quiero reservar mi lugar','quiero reservar']];
+    var options=[['¿Cómo funciona?','cómo funciona'],['¿Cuánto cuesta?','cuánto cuesta'],['¿Ya está disponible?','ya está disponible'],['Solicitar acceso','quiero reservar']];
     var showChips=function(){
       chips.innerHTML='';
       options.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];
@@ -107,7 +107,7 @@
 
     var open=function(){
       box.classList.add('open');fab.setAttribute('aria-expanded','true');tip.classList.remove('show');badge.style.display='none';
-      if(!started){started=true;say(['¡Hola! 👋 Somos Fernando, Israel y Mateo, de BusMetrics.','¿En qué le podemos ayudar? Puede elegir una pregunta o escribirnos lo que quiera.'],showChips);}
+      if(!started){started=true;say(['Buen día. Somos Fernando, Israel y Mateo, del equipo de BusMetrics.','¿En qué podemos ayudarle? Puede elegir una de las preguntas o escribirnos su consulta.'],showChips);}
       setTimeout(function(){input.focus();},250);
     };
     var close=function(){box.classList.remove('open');fab.setAttribute('aria-expanded','false');fab.focus();};
@@ -117,7 +117,7 @@
     document.getElementById('wa-foot').addEventListener('submit',function(e){
       e.preventDefault();var t=input.value.trim();if(!t||busy)return;
       input.value='';chips.innerHTML='';add(esc(t),'out');
-      say(['¡Gracias por escribirnos! Para responderle en persona, envíenos ese mismo mensaje por WhatsApp.<br>'+btnWA(t,'Enviar por WhatsApp')],showChips);
+      say(['Gracias por su mensaje. Para atenderle personalmente, envíenos esta misma consulta por WhatsApp.<br>'+btnWA(t,'Enviar por WhatsApp')],showChips);
     });
     setTimeout(function(){if(!started)tip.classList.add('show');},4000);
     setTimeout(function(){tip.classList.remove('show');},12000);
@@ -133,18 +133,18 @@
       form.querySelectorAll('[required]').forEach(function(f){
         var empty=!f.value.trim();f.setAttribute('aria-invalid',empty);if(empty&&!bad)bad=f;
       });
-      if(bad){say('Falta llenar este dato para reservar.','err');bad.focus();return;}
+      if(bad){say('Complete este campo para enviar la solicitud.','err');bad.focus();return;}
       var data={};new FormData(form).forEach(function(v,k){data[k]=v;});
       if(FORM_ENDPOINT){
         say('Enviando...');
         fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
-          .then(function(r){if(!r.ok)throw 0;form.reset();say('¡Listo! Ya tiene su lugar. Le escribimos por WhatsApp en estos días.','ok');})
-          .catch(function(){say('No se pudo enviar. Revise su conexión e intente de nuevo.','err');});
+          .then(function(r){if(!r.ok)throw 0;form.reset();say('Solicitud recibida. Nos comunicaremos con usted por WhatsApp en los próximos días.','ok');})
+          .catch(function(){say('No se pudo enviar la solicitud. Revise su conexión e inténtelo nuevamente.','err');});
       }else{
-        var body='Quiero reservar un lugar en el programa de flotas fundadoras de BusMetrics.%0A%0A'+
+        var body='Solicito acceso anticipado a BusMetrics para mi flota.%0A%0A'+
           Object.keys(data).map(function(k){return encodeURIComponent(k+': '+data[k]);}).join('%0A');
-        location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Reserva BusMetrics: '+data.empresa)+'&body='+body;
-        say('Se abrió su correo con todo listo. Solo dele a enviar.','ok');
+        location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Solicitud de acceso BusMetrics: '+data.empresa)+'&body='+body;
+        say('Se abrió su correo con la solicitud preparada. Solo debe enviarla.','ok');
       }
     });
   });
@@ -187,7 +187,7 @@
         btn.onclick=function(){sel=i;render();};fleet.appendChild(btn);
       });
       var b=buses[sel],h='<h3>'+b.name+'</h3>';
-      if(b.alert){h+='<p class="tag" style="margin:6px 0 12px">Reporte del chofer: '+b.alert+'</p>';}
+      if(b.alert){h+='<p class="tag" style="margin:6px 0 12px">Reporte del conductor: '+b.alert+'</p>';}
       parts.forEach(function(p,j){
         var r=risk(b,p),left=Math.max(0,Math.round(p[1]-(b.km-b.since)));
         h+='<div><b>'+p[0]+'</b> · riesgo '+(r*100).toFixed(0)+'% · quedan ~'+left.toLocaleString('es')+' km</div><div class="bar"><i style="width:'+Math.min(100,r*100)+'%"></i></div>';
