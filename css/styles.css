@@ -370,3 +370,86 @@ td{padding:12px 16px;border-top:1px solid var(--line)}
 .page-head .meta-line{color:var(--red-dark)}
 .article .demo-cta h2{margin:0 0 6px}
 .more-read{margin-top:14px;font-size:.98rem}.more-read a{color:var(--red-dark);font-weight:600}
+
+/* ---------- Menú en celular ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.menu-li{display:none}
+.menu-btn{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;padding:0}
+.menu-ico{display:grid;gap:4px;width:20px}
+.menu-ico i{display:block;height:2px;border-radius:2px;background:var(--navy);transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded=true] .menu-ico i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded=true] .menu-ico i:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] .menu-ico i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu-movil{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(11,23,45,.35);padding:8px 24px 22px;display:flex;flex-direction:column;max-height:calc(100svh - 70px);overflow-y:auto}
+.menu-movil[hidden]{display:none}
+.menu-movil a{text-decoration:none;color:var(--ink);font-weight:600;padding:14px 0;border-bottom:1px solid var(--line)}
+.menu-movil a.btn{margin-top:18px;border:0;color:#fff;text-align:center;padding:14px}
+@media(max-width:820px){
+  .menu-li{display:block}
+  .nav ul{gap:10px}
+}
+@media(max-width:400px){
+  .nav-cta{display:none}
+}
+@media(min-width:821px){.menu-movil{display:none!important}}
+
+/* ---------- Hero en celular y tablet: el texto ocupa la primera pantalla ---------- */
+@media(max-width:900px){
+  .hero{padding:0 0 56px}
+  .hero-grid{gap:8px}
+  .hero-copy{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:flex;flex-direction:column;justify-content:center;padding:28px 0 32px}
+  .hero-art{min-height:600px}
+}
+@media(max-width:480px){
+  .hero-art{min-height:560px}
+  .hero-sub{font-size:1.05rem;margin:18px 0 24px}
+  .hello{margin-bottom:10px}
+}
+
+/* ---------- Orden de secciones en celular ---------- */
+@media(max-width:820px){
+  .call-text{order:-1}
+  .lock{max-width:290px;padding:28px 14px 44px}
+  .letter{order:-1}
+  .polaroids{margin-top:8px}
+}
+
+/* ---------- Tablet (701 a 900 px): hero en dos columnas como en PC ---------- */
+@media(min-width:701px) and (max-width:900px){
+  .hero{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:flex;align-items:center;padding:32px 0 40px}
+  .hero>.wrap{width:100%}
+  .hero-grid{grid-template-columns:1.05fr 1fr;gap:20px}
+  .hero-copy{min-height:0;padding:0}
+  .hero h1{font-size:2.7rem}
+  .hero-art{min-height:520px;max-width:none;margin:0}
+  .blob{width:330px;height:330px;right:-50px;top:40px}
+  .phone-demo{width:230px;margin:44px 0 0 auto}
+  .pd-screen{min-height:360px}
+  .notif{left:-30px}
+  .bus{width:92%;left:-20px}
+  .try{left:-6px;top:6px;font-size:1.45rem}
+}
+/* ---------- Celulares muy pequeños ---------- */
+@media(max-width:360px){
+  .hero h1{font-size:1.95rem}
+  .hero-sub{font-size:.98rem;margin:14px 0 20px}
+  .hero-copy{padding:20px 0 24px}
+  .hand-sign{font-size:1.15rem;margin-top:18px}
+}
+/* ---------- Laptops con pantalla baja: el hero entra completo ---------- */
+@media(min-width:901px) and (max-height:960px){
+  .hero{padding:24px 0}
+  .hero h1{font-size:clamp(2.5rem,4.4vw,3.6rem)}
+  .hello{margin-bottom:10px}
+  .hero-sub{margin:16px 0 22px;font-size:1.08rem}
+  .hand-sign{margin-top:16px;font-size:1.4rem}
+  .hero-art{min-height:500px}
+  .phone-demo{width:240px}
+  .pd-screen{min-height:360px}
+  .bus{width:72%}
+}
+@media(min-width:901px) and (max-height:680px){
+  .hero h1{font-size:clamp(2.2rem,3.8vw,3rem)}
+  .hero-art{min-height:440px}
+  .phone-demo{transform:rotate(3deg) scale(.88);transform-origin:top right}
+}

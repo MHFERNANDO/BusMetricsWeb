@@ -5,6 +5,19 @@
     if(a.dataset.page===cur){a.classList.add('active');a.setAttribute('aria-current','page');}
   });
 
+  // ===== Menú en celular =====
+  var mbtn=document.querySelector('.menu-btn'),mpanel=document.getElementById('menu-movil');
+  if(mbtn&&mpanel){
+    var cerrarMenu=function(){mpanel.hidden=true;mbtn.setAttribute('aria-expanded','false');mbtn.querySelector('.sr').textContent='Abrir menú';};
+    mbtn.addEventListener('click',function(e){
+      e.stopPropagation();var abrir=mpanel.hidden;mpanel.hidden=!abrir;
+      mbtn.setAttribute('aria-expanded',String(abrir));mbtn.querySelector('.sr').textContent=abrir?'Cerrar menú':'Abrir menú';
+    });
+    mpanel.addEventListener('click',function(e){if(e.target.closest('a'))cerrarMenu();});
+    document.addEventListener('click',function(e){if(!mpanel.hidden&&!e.target.closest('.nav'))cerrarMenu();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mpanel.hidden){cerrarMenu();mbtn.focus();}});
+  }
+
   // ===== Configuración de contacto =====
   // Si conecta un servicio de formularios (Formspree, Google Apps Script, etc.),
   // pegue aquí su URL y las reservas se guardarán ahí. Si lo deja vacío, se abre el correo.
