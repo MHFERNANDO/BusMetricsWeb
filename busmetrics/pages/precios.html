@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<title>Precios · BusMetrics</title>
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="BusMetrics"></a>
+  <nav aria-label="Principal"><ul>
+    <li class="hide-sm"><a class="link" href="../index.html#como">Cómo funciona</a></li>
+    <li class="hide-sm"><a class="link" data-page="prototipo" href="prototipo.html">Demo</a></li>
+    <li class="hide-sm"><a class="link" data-page="precios" href="precios.html">Precios</a></li>
+    <li><a class="nav-cta" href="precios.html#reservar">Reservar mi lugar</a></li>
+  </ul></nav>
+</div></header>
+
+<div class="page-head"><div class="wrap"><h1>Un solo precio, sin letra pequeña</h1><p>Reservar no cuesta nada. Solo empieza a pagar cuando sus buses ya estén usando BusMetrics.</p></div></div>
+
+<main>
+<section><div class="wrap">
+<div class="pricing">
+  <div class="price-card">
+    <span class="badge">Para las primeras flotas</span>
+    <h2>Plan BusMetrics</h2>
+    <p class="price-big">$20 <small>por bus, el primer mes</small></p>
+    <p class="price-next">Después, $50 al mes por cada bus. Ese precio no le sube mientras siga con nosotros.</p>
+    <ul class="check">
+      <li>Los kilómetros de cada bus, contados solos con el GPS del celular</li>
+      <li>Un toque para que el chofer avise si algo suena raro</li>
+      <li>Cada bus en verde, amarillo o rojo</li>
+      <li>Cuántos kilómetros le quedan a frenos, válvulas, embrague y llantas</li>
+      <li>Aviso para mandar el bus al taller antes de que se dañe</li>
+      <li>Le ayudamos a configurar todo, sin costo extra</li>
+    </ul>
+    <a class="btn" href="#reservar">Reservar mi lugar</a>
+  </div>
+  <div class="card">
+    <h3>¿Cómo es eso de reservar?</h3>
+    <ol class="steps">
+      <li>Nos deja sus datos. No pedimos tarjeta.</li>
+      <li>Le escribimos por WhatsApp y conversamos sobre sus buses.</li>
+      <li>Cuando ya está funcionando, el primer mes son $20 por bus.</li>
+      <li>Desde el segundo mes, $50 por bus. Si no le sirve, lo deja y listo.</li>
+    </ol>
+    <h3 style="margin-top:26px">¿Vale la pena?</h3>
+    <p>Una sola varada le sale en <b>$50 y dos horas sin pasajes</b>. Si le evitamos una al mes a ese bus, BusMetrics ya se pagó.</p>
+  </div>
+</div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+<h2>Preguntas que siempre nos hacen</h2>
+<div class="faq">
+<details><summary>¿BusMetrics ya está funcionando?</summary><p>Estamos arrancando con pocas flotas de Cuenca, para acompañar a cada una de cerca. Las que reservan entran primero. Mientras tanto puede jugar con el <a href="prototipo.html">demo</a>.</p></details>
+<details><summary>¿Tengo que pagar para reservar?</summary><p>No. Reservar es gratis y no le pedimos tarjeta.</p></details>
+<details><summary>¿Hay que instalarle algo al bus?</summary><p>Nada. El chofer usa la app en su celular y usted lo ve todo desde el navegador.</p></details>
+<details><summary>¿Y si después no me convence?</summary><p>Lo deja cuando quiera, sin multas ni contratos raros.</p></details>
+<details><summary>¿Cómo saben cuándo se va a dañar una pieza?</summary><p>Con los kilómetros reales de cada bus y un poco de estadística. Si le da curiosidad, se lo explicamos en <a href="modelo.html">cómo calculamos el riesgo</a>.</p></details>
+</div>
+</div></section>
+
+<section id="reservar" class="signup"><div class="wrap signup-grid">
+  <div>
+    <h2>Reserve su lugar</h2>
+    <p class="lead">Estamos empezando con pocas flotas para acompañar a cada una de cerca. Déjenos sus datos y le escribimos por WhatsApp para conversar.</p>
+    <ul class="ticks">
+      <li>No pedimos tarjeta ni pago para reservar.</li>
+      <li>Configuramos sus buses junto con usted.</li>
+      <li>Si cambia de idea, no pasa nada.</li>
+    </ul>
+    <p class="or-wa">¿Prefiere hablar directo? <a class="js-wa" href="#reservar">Escríbanos por WhatsApp</a></p>
+  </div>
+  <form class="form" id="lead-form" novalidate>
+    <label for="f-name">¿Cómo se llama?</label>
+    <input id="f-name" name="nombre" autocomplete="name" required>
+    <label for="f-company">Cooperativa o empresa</label>
+    <input id="f-company" name="empresa" autocomplete="organization" required>
+    <label for="f-buses">¿Cuántos buses tiene?</label>
+    <select id="f-buses" name="buses" required>
+      <option value="">Elija una opción</option>
+      <option>1 a 5</option><option>6 a 20</option><option>21 a 50</option><option>Más de 50</option>
+    </select>
+    <label for="f-phone">Su WhatsApp</label>
+    <input id="f-phone" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="09..." required>
+    <button class="btn wide" type="submit">Reservar mi lugar</button>
+    <p class="form-msg" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+  <div><img src="../assets/logo.svg" alt="BusMetrics" class="foot-logo"><p>Cuenca, Ecuador.</p></div>
+  <div><h3>BusMetrics</h3><a href="../index.html#como">Cómo funciona</a><a href="prototipo.html">Demo</a><a href="precios.html">Precios</a></div>
+  <div><h3>Para los curiosos</h3><a href="diagnostico.html">Los datos que revisamos</a><a href="modelo.html">Cómo calculamos el riesgo</a><a href="equipo.html">Nosotros</a></div>
+</div></footer>
+<script src="../js/main.js"></script>
+</body>

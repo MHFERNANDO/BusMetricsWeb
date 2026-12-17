@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet"><title>Demo · BusMetrics</title><link rel="stylesheet" href="../css/styles.css"><link rel="icon" href="../assets/logo.svg" type="image/svg+xml"></head><body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="BusMetrics"></a>
+  <nav aria-label="Principal"><ul>
+    <li class="hide-sm"><a class="link" href="../index.html#como">Cómo funciona</a></li>
+    <li class="hide-sm"><a class="link" data-page="prototipo" href="prototipo.html">Demo</a></li>
+    <li class="hide-sm"><a class="link" data-page="precios" href="precios.html">Precios</a></li>
+    <li><a class="nav-cta" href="precios.html#reservar">Reservar mi lugar</a></li>
+  </ul></nav>
+</div></header>
+<div class="page-head"><div class="wrap"><h1>Juegue un rato con el demo</h1><p>A la izquierda está lo que usted vería como dueño. A la derecha, el celular del chofer. Súmele kilómetros a un bus o reporte una falla, y mire cómo cambia el color.</p></div></div><main>
+<section><div class="wrap"><div class="panel">
+<div><h2>Lo que ve el dueño</h2><p class="lead">Toque un bus para ver cómo están sus piezas.</p>
+<div id="fleet"></div>
+<div class="card" id="inspector"></div></div>
+<div><h2>Lo que ve el chofer</h2><p class="lead">Aquí los kilómetros se suman solos con el GPS. Para el demo, use el botón.</p>
+<div class="phone"><div class="phone-in"><label for="p-bus">¿Qué bus maneja hoy?</label><select id="p-bus"></select>
+<div class="odo" id="odo">0 km</div>
+<button class="rep km" id="p-add">Sumar 250 km</button>
+<button class="rep" data-rep="Vibración en frenos">Vibración en frenos</button>
+<button class="rep" data-rep="Fuga o ruido de aire">Fuga o ruido de aire</button>
+<button class="rep" data-rep="Falla en puerta">Falla en puerta</button>
+<button class="rep" data-rep="Todo normal">Todo normal</button>
+<div class="msg" id="p-msg" role="status"></div></div></div></div>
+</div>
+<div class="demo-cta"><div><h2>¿Se lo imagina con sus buses?</h2><p>Reserve su lugar y lo configuramos juntos.</p></div><a class="btn" href="precios.html#reservar">Reservar mi lugar</a></div>
+</div></section>
+</main>
+<footer><div class="wrap foot">
+  <div><img src="../assets/logo.svg" alt="BusMetrics" class="foot-logo"><p>Cuenca, Ecuador.</p></div>
+  <div><h3>BusMetrics</h3><a href="../index.html#como">Cómo funciona</a><a href="prototipo.html">Demo</a><a href="precios.html">Precios</a></div>
+  <div><h3>Para los curiosos</h3><a href="diagnostico.html">Los datos que revisamos</a><a href="modelo.html">Cómo calculamos el riesgo</a><a href="equipo.html">Nosotros</a></div>
+</div></footer><script src="../js/main.js"></script>
+</body></html>

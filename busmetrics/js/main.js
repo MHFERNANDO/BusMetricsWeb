@@ -1,0 +1,212 @@
+(function(){
+  // Marca el enlace activo según la página actual
+  var cur=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+  document.querySelectorAll('.nav a.link').forEach(function(a){
+    if(a.dataset.page===cur){a.classList.add('active');a.setAttribute('aria-current','page');}
+  });
+
+  // ===== Configuración de contacto =====
+  // Si conecta un servicio de formularios (Formspree, Google Apps Script, etc.),
+  // pegue aquí su URL y las reservas se guardarán ahí. Si lo deja vacío, se abre el correo.
+  var FORM_ENDPOINT='';
+  var CONTACT_EMAIL='FERMARHUG@GMAIL.COM';
+  // Número de WhatsApp con código de país y sin el 0 ni el +. Ej: 593991234567
+  var WHATSAPP='593983113942';
+
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var weibull=function(t,beta,eta){return 1-Math.exp(-Math.pow(t/eta,beta));};
+  var bayes=function(prior,sf,sn){var n=sf*prior;return n/(n+sn*(1-prior));};
+
+  // ===== Demo del hero: el celular del chofer (caso BUS-01, frenos) =====
+  var hd=document.getElementById('hero-demo');
+  if(hd){
+    var KM=14500,BETA=2.4,ETA=16000,SF=0.85,SN=0.29;
+    var kmEl=document.getElementById('hd-km'),bar=document.getElementById('hd-bar'),
+        riskEl=document.getElementById('hd-risk'),notif=document.getElementById('hd-notif'),
+        nRisk=document.getElementById('hd-notif-risk');
+    var show=function(km,p){
+      kmEl.textContent=Math.round(km).toLocaleString('en-US');
+      riskEl.textContent=Math.round(p*100)+'%';
+      bar.style.width=Math.min(100,p*100)+'%';
+      bar.classList.toggle('crit',p>=0.7);
+    };
+    var base=weibull(KM,BETA,ETA),post=bayes(base,SF,SN);
+    if(reduce){show(KM,base);}else{
+      var t0=null;
+      var step=function(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1600),e=1-Math.pow(1-k,3),km=KM*e;
+        show(km,weibull(km,BETA,ETA));if(k<1)requestAnimationFrame(step);};
+      requestAnimationFrame(step);
+    }
+    nRisk.textContent=Math.round(post*100)+'%';
+    document.getElementById('hd-report').addEventListener('click',function(){show(KM,post);notif.classList.add('show');});
+    document.getElementById('hd-ok').addEventListener('click',function(){show(KM,base);notif.classList.remove('show');});
+  }
+
+  // ===== Botones de WhatsApp =====
+  document.querySelectorAll('.js-wa').forEach(function(a){
+    if(WHATSAPP){
+      a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hola, me interesa BusMetrics para mi flota.');
+      a.target='_blank';a.rel='noopener';
+    }
+  });
+
+  // ===== Chat flotante de WhatsApp =====
+  (function(){
+    var css=document.querySelector('link[href$="css/styles.css"]');
+    var base=css?css.getAttribute('href').replace('css/styles.css',''):'';
+    var waURL=function(t){return WHATSAPP?'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t):base+'pages/precios.html#reservar';};
+    var hora=function(){var d=new Date();return d.getHours()+':'+('0'+d.getMinutes()).slice(-2);};
+    var ICON='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 2 6.7L3.2 29l7-2c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.5S23 3 16 3zm0 22.9c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.4S21.8 25.9 16 25.9zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>';
+    var wrap=document.createElement('div');
+    wrap.innerHTML=
+      '<div class="wa-tip" id="wa-tip">¿Tiene preguntas? Escríbanos, respondemos nosotros mismos.</div>'+
+      '<button class="wa-fab" id="wa-fab" type="button" aria-label="Abrir chat de WhatsApp" aria-expanded="false" aria-controls="wa-box">'+ICON+'<span class="wa-badge" id="wa-badge">1</span></button>'+
+      '<div class="wa-box" id="wa-box" role="dialog" aria-label="Chat con BusMetrics">'+
+        '<div class="wa-head"><span class="wa-av"><img src="'+base+'assets/logo.svg" alt=""></span><div><b>BusMetrics</b><small>Fernando, Israel y Mateo</small></div><button class="wa-close" id="wa-close" type="button" aria-label="Cerrar chat">×</button></div>'+
+        '<div class="wa-body" id="wa-body" aria-live="polite"></div>'+
+        '<div class="wa-chips" id="wa-chips"></div>'+
+        '<form class="wa-foot" id="wa-foot"><input id="wa-input" placeholder="Escriba un mensaje" aria-label="Escriba un mensaje" autocomplete="off"><button class="wa-send" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg></button></form>'+
+      '</div>';
+    document.body.appendChild(wrap);
+    var fab=document.getElementById('wa-fab'),box=document.getElementById('wa-box'),body=document.getElementById('wa-body'),
+        chips=document.getElementById('wa-chips'),tip=document.getElementById('wa-tip'),badge=document.getElementById('wa-badge'),
+        input=document.getElementById('wa-input');
+    var started=false,busy=false;
+
+    var add=function(html,who){
+      var m=document.createElement('div');m.className='wa-msg '+(who==='out'?'wa-out':'wa-in');
+      m.innerHTML=html+'<time>'+hora()+'</time>';body.appendChild(m);body.scrollTop=body.scrollHeight;
+    };
+    var esc=function(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+    // Escribe varios mensajes con la animación de "escribiendo..."
+    var say=function(list,done){
+      busy=true;var i=0;
+      var next=function(){
+        if(i>=list.length){busy=false;if(done)done();return;}
+        var t=document.createElement('div');t.className='wa-msg wa-in wa-typing';t.innerHTML='<i></i><i></i><i></i>';
+        body.appendChild(t);body.scrollTop=body.scrollHeight;
+        setTimeout(function(){t.remove();add(list[i++],'in');next();},reduce?150:Math.min(1400,500+list[i].length*12));
+      };
+      next();
+    };
+    var btnWA=function(text,label){return '<a href="'+waURL(text)+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;background:#25D366;color:#fff;font-weight:700;padding:7px 12px;border-radius:999px;text-decoration:none">'+(label||'Seguir en WhatsApp')+'</a>';};
+
+    var answers={
+      'cómo funciona':['Es bien sencillo: el chofer lleva la app en su celular y el GPS va contando los kilómetros solito.','Si algo suena raro, él toca un botón (por ejemplo "vibra al frenar") y a usted le llega el aviso de qué pieza revisar antes de que se dañe.','Si quiere verlo con sus propios ojos, puede probar el <a href="'+base+'pages/prototipo.html">demo aquí</a>.'],
+      'cuánto cuesta':['Se paga por bus. Para las primeras flotas: $20 por bus el primer mes y luego $50 al mes por cada bus.','Y ese precio no le sube mientras siga con nosotros. Una sola varada de un bus ya cuesta $50 más dos horas sin pasajes 😅'],
+      'ya está disponible':['Estamos arrancando con pocas flotas de Cuenca, para acompañar a cada una de cerca.','Las que reservan ahora entran primero y se quedan con el precio de lanzamiento. Reservar no cuesta nada.'],
+      'quiero reservar':['¡Qué bueno! 🙌 Escríbanos por WhatsApp y coordinamos con usted cuántos buses tiene y cuándo arrancamos.'+'<br>'+btnWA('Hola, quiero reservar un lugar en BusMetrics para mi flota.','Reservar por WhatsApp')]
+    };
+    var options=[['¿Cómo funciona?','cómo funciona'],['¿Cuánto cuesta?','cuánto cuesta'],['¿Ya está disponible?','ya está disponible'],['Quiero reservar mi lugar','quiero reservar']];
+    var showChips=function(){
+      chips.innerHTML='';
+      options.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];
+        b.onclick=function(){if(busy)return;chips.innerHTML='';add(esc(o[0]),'out');say(answers[o[1]],showChips);};chips.appendChild(b);});
+      body.scrollTop=body.scrollHeight;
+    };
+
+    var open=function(){
+      box.classList.add('open');fab.setAttribute('aria-expanded','true');tip.classList.remove('show');badge.style.display='none';
+      if(!started){started=true;say(['¡Hola! 👋 Somos Fernando, Israel y Mateo, de BusMetrics.','¿En qué le podemos ayudar? Puede elegir una pregunta o escribirnos lo que quiera.'],showChips);}
+      setTimeout(function(){input.focus();},250);
+    };
+    var close=function(){box.classList.remove('open');fab.setAttribute('aria-expanded','false');fab.focus();};
+    fab.onclick=function(){box.classList.contains('open')?close():open();};
+    document.getElementById('wa-close').onclick=close;
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open'))close();});
+    document.getElementById('wa-foot').addEventListener('submit',function(e){
+      e.preventDefault();var t=input.value.trim();if(!t||busy)return;
+      input.value='';chips.innerHTML='';add(esc(t),'out');
+      say(['¡Gracias por escribirnos! Para responderle en persona, envíenos ese mismo mensaje por WhatsApp.<br>'+btnWA(t,'Enviar por WhatsApp')],showChips);
+    });
+    setTimeout(function(){if(!started)tip.classList.add('show');},4000);
+    setTimeout(function(){tip.classList.remove('show');},12000);
+  })();
+
+  // ===== Formulario de reserva =====
+  document.querySelectorAll('#lead-form').forEach(function(form){
+    var msg=form.querySelector('.form-msg');
+    var say=function(t,cls){msg.textContent=t;msg.className='form-msg '+(cls||'');};
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var bad=null;
+      form.querySelectorAll('[required]').forEach(function(f){
+        var empty=!f.value.trim();f.setAttribute('aria-invalid',empty);if(empty&&!bad)bad=f;
+      });
+      if(bad){say('Falta llenar este dato para reservar.','err');bad.focus();return;}
+      var data={};new FormData(form).forEach(function(v,k){data[k]=v;});
+      if(FORM_ENDPOINT){
+        say('Enviando...');
+        fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
+          .then(function(r){if(!r.ok)throw 0;form.reset();say('¡Listo! Ya tiene su lugar. Le escribimos por WhatsApp en estos días.','ok');})
+          .catch(function(){say('No se pudo enviar. Revise su conexión e intente de nuevo.','err');});
+      }else{
+        var body='Quiero reservar un lugar en el programa de flotas fundadoras de BusMetrics.%0A%0A'+
+          Object.keys(data).map(function(k){return encodeURIComponent(k+': '+data[k]);}).join('%0A');
+        location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Reserva BusMetrics: '+data.empresa)+'&body='+body;
+        say('Se abrió su correo con todo listo. Solo dele a enviar.','ok');
+      }
+    });
+  });
+
+  // Calculadora Weibull + Bayes
+  var calc=document.getElementById('calc');
+  if(calc){
+    var $=function(id){return document.getElementById(id);};
+    var run=function(){
+      var t=+$('c-t').value,b=+$('c-b').value,e=+$('c-e').value,sf=+$('c-sf').value,sn=+$('c-sn').value;
+      if(!(e>0&&b>0&&t>=0)){return;}
+      var F=1-Math.exp(-Math.pow(t/e,b));
+      var num=sf*F,den=num+sn*(1-F),P=den>0?num/den:0;
+      $('o-w').textContent=(F*100).toFixed(1)+'%';
+      $('o-b').textContent=(P*100).toFixed(1)+'%';
+      $('o-s').textContent=P>=0.7?'Inspección inmediata':(F>=0.5?'Preventivo':'Óptimo');
+    };
+    calc.addEventListener('input',run);run();
+  }
+
+  // Prototipo: flota simulada
+  var fleet=document.getElementById('fleet');
+  if(fleet){
+    var parts=[['Frenos y zapatas',16000,2.4],['Válvulas de aire',30000,2.0],['Embrague',45000,2.2],['Neumáticos delanteros',40000,2.6]];
+    var buses=['BUS-01','BUS-02','BUS-03','BUS-04'].map(function(n,i){
+      return {name:n,km:[14500,6200,9800,3100][i],since:0,alert:''};
+    });
+    var sel=0;
+    var symptom={'Vibración en frenos':'Frenos y zapatas','Fuga o ruido de aire':'Válvulas de aire'};
+    var risk=function(b,p){var r=weibull(b.km-b.since,p[2],p[1]);
+      return symptom[b.alert]===p[0]?bayes(r,0.85,0.29):r;};
+    var state=function(b){var m=Math.max.apply(null,parts.map(function(p){return risk(b,p);}));
+      return m>=0.7?['crit','Alerta crítica']:(m>=0.4?['warn','Preventivo']:['ok','Óptimo']);};
+    var render=function(){
+      fleet.innerHTML='';
+      buses.forEach(function(b,i){
+        var s=state(b),btn=document.createElement('button');
+        btn.className='bus-row';btn.setAttribute('aria-pressed',i===sel);
+        btn.innerHTML='<span><span class="dot '+s[0]+'"></span><b>'+b.name+'</b></span><span>'+b.km.toLocaleString('es')+' km · '+s[1]+'</span>';
+        btn.onclick=function(){sel=i;render();};fleet.appendChild(btn);
+      });
+      var b=buses[sel],h='<h3>'+b.name+'</h3>';
+      if(b.alert){h+='<p class="tag" style="margin:6px 0 12px">Reporte del chofer: '+b.alert+'</p>';}
+      parts.forEach(function(p,j){
+        var r=risk(b,p),left=Math.max(0,Math.round(p[1]-(b.km-b.since)));
+        h+='<div><b>'+p[0]+'</b> · riesgo '+(r*100).toFixed(0)+'% · quedan ~'+left.toLocaleString('es')+' km</div><div class="bar"><i style="width:'+Math.min(100,r*100)+'%"></i></div>';
+      });
+      h+='<button class="btn" id="reset">Completar mantenimiento y reiniciar contadores</button>';
+      document.getElementById('inspector').innerHTML=h;
+      document.getElementById('reset').onclick=function(){b.since=b.km;b.alert='';render();msg('Contadores de '+b.name+' reiniciados.');};
+      document.getElementById('odo').textContent=buses[pbus.selectedIndex].km.toLocaleString('es')+' km';
+    };
+    var pbus=document.getElementById('p-bus'),pm=document.getElementById('p-msg');
+    var msg=function(t){pm.textContent=t;};
+    buses.forEach(function(b){var o=document.createElement('option');o.textContent=b.name;pbus.appendChild(o);});
+    pbus.onchange=function(){sel=pbus.selectedIndex;render();};
+    document.getElementById('p-add').onclick=function(){buses[pbus.selectedIndex].km+=250;sel=pbus.selectedIndex;render();};
+    document.querySelectorAll('[data-rep]').forEach(function(btn){
+      btn.onclick=function(){var b=buses[pbus.selectedIndex];sel=pbus.selectedIndex;
+        b.alert=btn.dataset.rep==='Todo normal'?'':btn.dataset.rep;
+        render();msg('Reporte enviado: '+btn.dataset.rep+'.');};
+    });
+    render();
+  }
+})();

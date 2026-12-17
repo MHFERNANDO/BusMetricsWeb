@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet"><title>Cómo calculamos el riesgo · BusMetrics</title><link rel="stylesheet" href="../css/styles.css"><link rel="icon" href="../assets/logo.svg" type="image/svg+xml"></head><body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="BusMetrics"></a>
+  <nav aria-label="Principal"><ul>
+    <li class="hide-sm"><a class="link" href="../index.html#como">Cómo funciona</a></li>
+    <li class="hide-sm"><a class="link" data-page="prototipo" href="prototipo.html">Demo</a></li>
+    <li class="hide-sm"><a class="link" data-page="precios" href="precios.html">Precios</a></li>
+    <li><a class="nav-cta" href="precios.html#reservar">Reservar mi lugar</a></li>
+  </ul></nav>
+</div></header>
+<div class="page-head"><div class="wrap"><h1>Cómo calculamos el riesgo</h1><p>Para los que les gustan los números: usamos dos herramientas de estadística. Una mide el desgaste por kilómetros y la otra ajusta el riesgo cuando el chofer avisa que algo suena raro.</p></div></div><main>
+<section><div class="wrap"><h2>Paso 1: el desgaste por kilómetros (Weibull)</h2>
+<p class="lead">Estima la probabilidad de que una pieza ya haya fallado según los km acumulados desde su último cambio.</p>
+<div class="formula">F(t) = 1 − e<sup>−(t/η)<sup>β</sup></sup> &nbsp;&nbsp; R(t) = e<sup>−(t/η)<sup>β</sup></sup></div>
+<div class="grid"><div class="card"><h3>t = 14,500 km</h3><p>Uso acumulado medido por GPS (frenos de BUS-01).</p></div>
+<div class="card"><h3>β = 2.4</h3><p>Forma. Al ser mayor que 1, indica desgaste progresivo, no fallo aleatorio.</p></div>
+<div class="card"><h3>η = 16,000 km</h3><p>Vida característica: el km donde habrá fallado el 63.2% de las piezas.</p></div></div>
+<ol class="steps"><li>t/η = 14,500 / 16,000 = 0.90625</li><li>(0.90625)<sup>2.4</sup> = 0.7896</li><li>R(t) = e<sup>−0.7896</sup> = 0.4540</li><li>F(t) = 1 − 0.4540 = <b>0.546 (54.6%)</b>, que pasa a ser el prior de Bayes.</li></ol>
+<h2 style="margin-top:56px">Paso 2: lo que avisa el chofer (Bayes)</h2>
+<p class="lead">El chofer reporta vibración al frenar (síntoma S). El sistema combina el riesgo previo con la evidencia del taller.</p>
+<div class="formula">P(F|S) = P(S|F)·P(F) / [ P(S|F)·P(F) + P(S|¬F)·P(¬F) ]</div>
+<ol class="steps"><li>P(F) = 0.546, P(S|F) = 0.85, P(S|¬F) = 0.29</li><li>Verdaderos positivos: 0.85 × 0.546 = 0.4641</li><li>Falsos positivos: 0.29 × 0.454 = 0.1317</li><li>P(S) = 0.5958</li><li>P(F|S) = 0.4641 / 0.5958 = <b>0.779 (77.9%)</b></li></ol>
+<div class="card accent" style="margin-top:20px"><h3>¿Y qué hace el sistema?</h3><p>El riesgo sube de 54.6% a 77.9%. Como supera el umbral preventivo de 70%, el sistema ordena inspección antes del siguiente turno y evita una parada de $50 más 2 horas.</p></div>
+<h2 style="margin-top:56px">Pruebe con sus propios números</h2>
+<p class="lead">Cambie los parámetros y vea el riesgo base (Weibull) y el riesgo con síntoma (Bayes).</p>
+<div class="calc" id="calc">
+<div><label for="c-t">t (km)</label><input id="c-t" type="number" value="14500"></div>
+<div><label for="c-b">β</label><input id="c-b" type="number" step="0.1" value="2.4"></div>
+<div><label for="c-e">η (km)</label><input id="c-e" type="number" value="16000"></div>
+<div><label for="c-sf">P(S|F)</label><input id="c-sf" type="number" step="0.01" value="0.85"></div>
+<div><label for="c-sn">P(S|¬F)</label><input id="c-sn" type="number" step="0.01" value="0.29"></div></div>
+<div class="grid"><div class="card"><h3>Riesgo Weibull</h3><p id="o-w" style="font-size:1.6rem;font-weight:700">–</p></div><div class="card"><h3>Riesgo con síntoma</h3><p id="o-b" style="font-size:1.6rem;font-weight:700">–</p></div><div class="card"><h3>Estado</h3><p id="o-s" style="font-size:1.2rem;font-weight:700">–</p></div></div>
+</div></section>
+</main>
+<footer><div class="wrap foot">
+  <div><img src="../assets/logo.svg" alt="BusMetrics" class="foot-logo"><p>Cuenca, Ecuador.</p></div>
+  <div><h3>BusMetrics</h3><a href="../index.html#como">Cómo funciona</a><a href="prototipo.html">Demo</a><a href="precios.html">Precios</a></div>
+  <div><h3>Para los curiosos</h3><a href="diagnostico.html">Los datos que revisamos</a><a href="modelo.html">Cómo calculamos el riesgo</a><a href="equipo.html">Nosotros</a></div>
+</div></footer><script src="../js/main.js"></script>
+</body></html>
