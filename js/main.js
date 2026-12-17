@@ -7,16 +7,47 @@
 
   // ===== Menú en celular =====
   var mbtn=document.querySelector('.menu-btn'),mpanel=document.getElementById('menu-movil');
+  var cerrarMenu=function(){};
   if(mbtn&&mpanel){
-    var cerrarMenu=function(){mpanel.hidden=true;mbtn.setAttribute('aria-expanded','false');mbtn.querySelector('.sr').textContent='Abrir menú';};
-    mbtn.addEventListener('click',function(e){
-      e.stopPropagation();var abrir=mpanel.hidden;mpanel.hidden=!abrir;
-      mbtn.setAttribute('aria-expanded',String(abrir));mbtn.querySelector('.sr').textContent=abrir?'Cerrar menú':'Abrir menú';
-    });
-    mpanel.addEventListener('click',function(e){if(e.target.closest('a'))cerrarMenu();});
-    document.addEventListener('click',function(e){if(!mpanel.hidden&&!e.target.closest('.nav'))cerrarMenu();});
+    var sr=mbtn.querySelector('.sr');
+    var abrirMenu=function(){mpanel.hidden=false;mbtn.setAttribute('aria-expanded','true');if(sr)sr.textContent='Cerrar menú';document.body.classList.add('menu-abierto');};
+    cerrarMenu=function(){mpanel.hidden=true;mbtn.setAttribute('aria-expanded','false');if(sr)sr.textContent='Abrir menú';document.body.classList.remove('menu-abierto');};
+    mbtn.addEventListener('click',function(e){e.stopPropagation();mpanel.hidden?abrirMenu():cerrarMenu();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mpanel.hidden){cerrarMenu();mbtn.focus();}});
+    window.addEventListener('resize',function(){if(window.innerWidth>820&&!mpanel.hidden)cerrarMenu();});
   }
+
+  // ===== Secciones: desplazamiento suave sin dejar "#" en la dirección =====
+  // Así, al recargar, la página vuelve al inicio en lugar de saltar a la sección.
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  var irA=function(id,suave){
+    var t=id&&document.getElementById(id);
+    if(!t)return false;
+    t.scrollIntoView({behavior:(suave&&!reduce)?'smooth':'auto',block:'start'});
+    return true;
+  };
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href*="#"]');
+    if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    var url=new URL(a.getAttribute('href'),location.href);
+    var mismaPagina=url.pathname.replace(/index\.html$/,'')===location.pathname.replace(/index\.html$/,'');
+    if(!mismaPagina||!url.hash)return;
+    var id=decodeURIComponent(url.hash.slice(1));
+    if(document.getElementById(id)){e.preventDefault();cerrarMenu();irA(id,true);}
+  });
+  (function(){
+    var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+    var recarga=nav&&nav.type==='reload';
+    var id=location.hash?decodeURIComponent(location.hash.slice(1)):'';
+    if(id)history.replaceState(null,'',location.pathname+location.search);
+    var ubicar=function(){if(id&&!recarga&&irA(id,false))return;window.scrollTo(0,0);};
+    if(document.readyState==='complete')ubicar();else window.addEventListener('load',ubicar);
+  })();
+  window.addEventListener('hashchange',function(){
+    var id=decodeURIComponent(location.hash.slice(1));
+    history.replaceState(null,'',location.pathname+location.search);
+    irA(id,true);
+  });
 
   // ===== Configuración de contacto =====
   // Si conecta un servicio de formularios (Formspree, Google Apps Script, etc.),

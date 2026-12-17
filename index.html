@@ -41,7 +41,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=4">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -145,10 +145,11 @@
     <a href="#como">Cómo funciona</a>
     <a href="pages/prototipo.html">Demostración</a>
     <a href="pages/precios.html">Precios</a>
-    <a href="pages/mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a>
-    <a href="pages/diagnostico.html">Análisis de datos</a>
-    <a href="pages/modelo.html">Modelo estadístico</a>
-    <a href="pages/equipo.html">Quiénes somos</a>
+    <span class="menu-sep" aria-hidden="true"></span>
+    <a class="sec" href="pages/mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a>
+    <a class="sec" href="pages/diagnostico.html">Análisis de datos</a>
+    <a class="sec" href="pages/modelo.html">Modelo estadístico</a>
+    <a class="sec" href="pages/equipo.html">Quiénes somos</a>
     <a class="btn" href="#reservar">Solicitar acceso anticipado</a>
   </div>
 </div></header>
@@ -157,14 +158,19 @@
 <!-- HERO -->
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
-    <p class="hello">Para dueños de buses y cooperativas de Cuenca</p>
+    <p class="hello">Para propietarios de buses en Cuenca</p>
     <h1>Evite que sus buses se queden varados en plena ruta.</h1>
-    <p class="hero-sub">El celular del conductor registra los kilómetros recorridos de forma automática. Si detecta una anomalía, la reporta con un solo toque. Usted recibe una indicación precisa: <em>qué pieza revisar y cuándo</em>, antes de que se produzca la avería.</p>
+    <p class="hero-sub"><span class="sub-largo">El celular del conductor registra los kilómetros recorridos de forma automática. Si detecta una anomalía, la reporta con un solo toque. Usted recibe una indicación precisa: <em>qué pieza revisar y cuándo</em>, antes de que se produzca la avería.</span><span class="sub-corto">El celular del conductor registra los kilómetros y reporta anomalías. Usted sabe <em>qué pieza revisar y cuándo</em>, antes de la avería.</span></p>
     <div class="hero-actions">
       <a class="btn" href="#reservar">Solicitar acceso anticipado</a>
       <a class="btn soft js-wa" href="#reservar">Contactar por WhatsApp</a>
     </div>
     <p class="hand hand-sign">Desarrollado en Cuenca, Universidad Politécnica Salesiana</p>
+    <ul class="hero-stats" aria-label="Datos del análisis">
+      <li><b>46</b><span>intervenciones de taller analizadas</span></li>
+      <li><b>82%</b><span>del gasto fue correctivo</span></li>
+      <li><b>4</b><span>piezas monitoreadas por bus</span></li>
+    </ul>
   </div>
 
   <div class="hero-art">
@@ -348,6 +354,6 @@
   <div><h3>BusMetrics</h3><a href="#como">Cómo funciona</a><a href="pages/prototipo.html">Demostración</a><a href="pages/precios.html">Precios</a></div>
   <div><h3>Recursos</h3><a href="pages/diagnostico.html">Análisis de datos</a><a href="pages/modelo.html">Modelo estadístico</a><a href="pages/mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a><a href="pages/equipo.html">Quiénes somos</a></div>
 </div></footer>
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>
