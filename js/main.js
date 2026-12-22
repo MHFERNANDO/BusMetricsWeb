@@ -185,10 +185,15 @@
           .then(function(r){if(!r.ok)throw 0;form.reset();say('Solicitud recibida. Nos comunicaremos con usted por WhatsApp en los próximos días.','ok');})
           .catch(function(){say('No se pudo enviar la solicitud. Revise su conexión e inténtelo nuevamente.','err');});
       }else{
-        var body='Solicito acceso anticipado a BusMetrics para mi flota.%0A%0A'+
-          Object.keys(data).map(function(k){return encodeURIComponent(k+': '+data[k]);}).join('%0A');
-        location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Solicitud de acceso BusMetrics: '+data.empresa)+'&body='+body;
-        say('Se abrió su correo con la solicitud preparada. Solo debe enviarla.','ok');
+        // Abre WhatsApp en otra pestaña con la solicitud escrita; la persona solo presiona enviar
+        var texto='Buen día, solicito acceso anticipado a BusMetrics.\n\n'+
+          'Nombre: '+data.nombre+'\nCooperativa o empresa: '+data.empresa+'\nNúmero de buses: '+data.buses+'\nWhatsApp: '+data.whatsapp;
+        var url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(texto);
+        window.open(url,'_blank','noopener');
+        say('Abrimos WhatsApp en otra pestaña con su solicitud escrita. Presione enviar para completarla. ','ok');
+        var link=document.createElement('a');
+        link.href=url;link.target='_blank';link.rel='noopener';link.textContent='¿No se abrió? Ábralo aquí.';
+        msg.appendChild(link);
       }
     });
   });
