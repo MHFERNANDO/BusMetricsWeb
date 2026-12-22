@@ -41,7 +41,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=7">
+<link rel="stylesheet" href="css/styles.css?v=8">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -117,7 +117,7 @@
     "price": "25.00",
     "priceCurrency": "USD",
     "url": "https://busmetricsweb.vercel.app/pages/precios.html",
-    "description": "$25 al mes con 1 bus, $22 por bus de 2 a 4 y $20 por bus desde 5. Oferta de lanzamiento: el primer mes cuesta $15 por bus.",
+    "description": "$25 al mes por bus, con el primer mes a $15. De 2 a 4 buses, $22 cada uno; desde 5 buses, $20 cada uno.",
     "priceSpecification": {
      "@type": "UnitPriceSpecification",
      "price": "25.00",
@@ -310,16 +310,22 @@
 <!-- PRECIO -->
 <section class="price"><div class="wrap price-wrap">
   <div class="price-text">
-    <h2>¿Cuánto cuesta?</h2>
-    <p>El servicio se cobra por unidad. Para las primeras flotas, el primer mes cuesta <b>$15 por bus</b>. A partir del segundo mes, <b>$25 mensuales</b> si tiene una unidad, y desde <b>$20 por bus</b> si tiene más. La tarifa se mantiene mientras continúe con el servicio.</p>
-    <p>Como referencia, una sola parada imprevista cuesta alrededor de $50 en grúa y asistencia, además de dos horas sin recaudación.</p>
-    <a class="plain-link" href="pages/precios.html">Ver detalle de precios y preguntas frecuentes</a>
+    <h2>Menos de un dólar al día por bus</h2>
+    <p class="price-lead">$25 al mes, y el primero a solo $15.</p>
+    <p>Una varada cuesta unos $50 entre grúa y asistencia, más dos horas sin recaudar. Con evitar una sola, ya recuperó dos meses de servicio.</p>
+    <a class="plain-link" href="pages/precios.html">Ver qué incluye</a>
   </div>
-  <div class="postit" aria-label="Precio por bus: 15 dólares el primer mes, luego 25 dólares al mes">
-    <span class="tape" aria-hidden="true"></span>
-    <p>por bus, primer mes</p>
-    <p class="postit-big">$15</p>
-    <p>luego $25 al mes<br>por bus</p>
+  <div class="cotiza" data-cotiza>
+    <p class="cotiza-pregunta" id="cotiza-l">¿Cuántos buses tiene?</p>
+    <div class="cotiza-num" role="group" aria-labelledby="cotiza-l">
+      <button type="button" data-menos aria-label="Un bus menos" disabled>−</button>
+      <output data-n aria-live="polite">1</output>
+      <button type="button" data-mas aria-label="Un bus más">+</button>
+    </div>
+    <div class="cotiza-fila oferta"><span>Primer mes</span><b data-primero>$15</b></div>
+    <div class="cotiza-fila"><span>Después, al mes</span><b data-mes>$25</b></div>
+    <p class="cotiza-nota" data-nota>Son 83 centavos al día.</p>
+    <a class="btn wide" href="#reservar">Solicitar acceso</a>
   </div>
 </div></section>
 
@@ -354,6 +360,6 @@
   <div><h3>BusMetrics</h3><a href="#como">Cómo funciona</a><a href="pages/prototipo.html">Demostración</a><a href="pages/precios.html">Precios</a></div>
   <div><h3>Recursos</h3><a href="pages/diagnostico.html">Análisis de datos</a><a href="pages/modelo.html">Modelo estadístico</a><a href="pages/mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a><a href="pages/equipo.html">Quiénes somos</a></div>
 </div></footer>
-<script src="js/main.js?v=6" defer></script>
+<script src="js/main.js?v=8" defer></script>
 </body>
 </html>

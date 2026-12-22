@@ -137,8 +137,8 @@
 
     var answers={
       'cómo funciona':['El conductor utiliza la aplicación en su celular y el GPS registra automáticamente los kilómetros de la unidad.','Si detecta una anomalía, la reporta con un toque (por ejemplo, "vibración al frenar") y usted recibe una alerta con la pieza que debe revisar antes de que falle.','Puede verlo en funcionamiento en nuestra <a href="'+base+'pages/prototipo.html">demostración interactiva</a>.'],
-      'cuánto cuesta':['El servicio se cobra por unidad. Para las primeras flotas: $15 por bus el primer mes. Luego, $25 al mes con una unidad, $22 por bus de 2 a 4 y $20 por bus desde 5.','La tarifa se mantiene mientras continúe con el servicio. Como referencia, una sola parada imprevista cuesta alrededor de $50 más dos horas sin recaudación.'],
-      'ya está disponible':['Estamos iniciando con un número limitado de flotas en Cuenca para acompañar de cerca cada implementación.','Las flotas que envían su solicitud tienen prioridad y conservan la tarifa de lanzamiento. La solicitud no tiene costo.'],
+      'cuánto cuesta':['Cuesta $25 al mes por bus, y el primer mes paga solo $15.','Si tiene dos o más buses, cada uno le cuesta menos: con 2 paga $22 por bus y con 5 o más, $20.'],
+      'ya está disponible':['Estamos iniciando con un número limitado de flotas en Cuenca para acompañar de cerca cada implementación.','Las flotas que envían su solicitud tienen prioridad. La solicitud no tiene costo.'],
       'quiero reservar':['Con gusto. Escríbanos por WhatsApp y coordinaremos con usted los detalles de su flota y la fecha de inicio.'+'<br>'+btnWA('Buen día, deseo solicitar acceso anticipado a BusMetrics para mi flota.','Solicitar por WhatsApp')]
     };
     var options=[['¿Cómo funciona?','cómo funciona'],['¿Cuánto cuesta?','cuánto cuesta'],['¿Ya está disponible?','ya está disponible'],['Solicitar acceso','quiero reservar']];
@@ -166,6 +166,23 @@
     setTimeout(function(){if(!started)tip.classList.add('show');},4000);
     setTimeout(function(){tip.classList.remove('show');},12000);
   })();
+
+  // ===== Calculadora de precio (mismos precios que backend/src/plan/precios.ts de la app) =====
+  document.querySelectorAll('[data-cotiza]').forEach(function(caja){
+    var n=1,q=function(s){return caja.querySelector(s);};
+    var pintar=function(){
+      var precio=n>=5?20:n>=2?22:25;
+      q('[data-n]').textContent=n;
+      q('[data-primero]').textContent='$'+n*15;
+      q('[data-mes]').textContent='$'+n*precio;
+      q('[data-nota]').textContent=n===1?'Son 83 centavos al día.':'Paga $'+precio+' por cada bus, en lugar de $25.';
+      q('[data-menos]').disabled=n<=1;q('[data-mas]').disabled=n>=100;
+      var sel=document.getElementById('f-buses');
+      if(sel)sel.value=n<=5?'1 a 5':n<=20?'6 a 20':n<=50?'21 a 50':'Más de 50';
+    };
+    q('[data-menos]').addEventListener('click',function(){if(n>1){n--;pintar();}});
+    q('[data-mas]').addEventListener('click',function(){if(n<100){n++;pintar();}});
+  });
 
   // ===== Formulario de reserva =====
   document.querySelectorAll('#lead-form').forEach(function(form){

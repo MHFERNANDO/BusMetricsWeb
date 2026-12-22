@@ -5,7 +5,7 @@
 Datos clave:
 - Modelo de riesgo: distribución de Weibull (desgaste por kilometraje) e inferencia bayesiana (reportes del conductor). Umbral de inspección: 70%.
 - Piezas monitoreadas: frenos y zapatas, válvulas de aire, embrague y neumáticos delanteros.
-- Precio: $25 al mes con 1 bus, $22 por bus de 2 a 4 buses y $20 por bus desde 5. Oferta de lanzamiento: $15 por bus el primer mes. Sin contrato de permanencia.
+- Precio: $25 al mes por bus, con el primer mes a $15. De 2 a 4 buses, $22 cada uno; desde 5 buses, $20 cada uno. Sin contrato de permanencia.
 - Estado: acceso anticipado para un número limitado de flotas en Cuenca.
 - Análisis base: 46 intervenciones en 6 meses de una flota urbana de Cuenca; 82.4% del gasto ($2,912.08) fue correctivo.
 
