@@ -137,7 +137,7 @@
 
     var answers={
       'cómo funciona':['El conductor utiliza la aplicación en su celular y el GPS registra automáticamente los kilómetros de la unidad.','Si detecta una anomalía, la reporta con un toque (por ejemplo, "vibración al frenar") y usted recibe una alerta con la pieza que debe revisar antes de que falle.','Puede verlo en funcionamiento en nuestra <a href="'+base+'pages/prototipo.html">demostración interactiva</a>.'],
-      'cuánto cuesta':['El servicio se cobra por unidad. Para las primeras flotas: $20 por bus el primer mes y luego $50 mensuales por bus.','La tarifa se mantiene mientras continúe con el servicio. Como referencia, una sola parada imprevista cuesta alrededor de $50 más dos horas sin recaudación.'],
+      'cuánto cuesta':['El servicio se cobra por unidad. Para las primeras flotas: $15 por bus el primer mes. Luego, $25 al mes con una unidad, $22 por bus de 2 a 4 y $20 por bus desde 5.','La tarifa se mantiene mientras continúe con el servicio. Como referencia, una sola parada imprevista cuesta alrededor de $50 más dos horas sin recaudación.'],
       'ya está disponible':['Estamos iniciando con un número limitado de flotas en Cuenca para acompañar de cerca cada implementación.','Las flotas que envían su solicitud tienen prioridad y conservan la tarifa de lanzamiento. La solicitud no tiene costo.'],
       'quiero reservar':['Con gusto. Escríbanos por WhatsApp y coordinaremos con usted los detalles de su flota y la fecha de inicio.'+'<br>'+btnWA('Buen día, deseo solicitar acceso anticipado a BusMetrics para mi flota.','Solicitar por WhatsApp')]
     };
