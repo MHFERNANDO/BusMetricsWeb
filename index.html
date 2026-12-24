@@ -41,7 +41,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=8">
+<link rel="stylesheet" href="css/styles.css?v=9">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -148,7 +148,6 @@
     <span class="menu-sep" aria-hidden="true"></span>
     <a class="sec" href="pages/mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a>
     <a class="sec" href="pages/diagnostico.html">Análisis de datos</a>
-    <a class="sec" href="pages/modelo.html">Modelo estadístico</a>
     <a class="sec" href="pages/equipo.html">Quiénes somos</a>
     <a class="btn" href="#reservar">Solicitar acceso anticipado</a>
   </div>
@@ -160,7 +159,7 @@
   <div class="hero-copy">
     <p class="hello">Para propietarios de buses en Cuenca</p>
     <h1>Evite que sus buses se queden varados en plena ruta.</h1>
-    <p class="hero-sub"><span class="sub-largo">El celular del conductor registra los kilómetros recorridos de forma automática. Si detecta una anomalía, la reporta con un solo toque. Usted recibe una indicación precisa: <em>qué pieza revisar y cuándo</em>, antes de que se produzca la avería.</span><span class="sub-corto">El celular del conductor registra los kilómetros y reporta anomalías. Usted sabe <em>qué pieza revisar y cuándo</em>, antes de la avería.</span></p>
+    <p class="hero-sub">El celular del conductor cuenta los kilómetros. Usted ve en su teléfono <em>qué bus mandar al taller y qué pieza revisar</em>, antes de que se dañe.</p>
     <div class="hero-actions">
       <a class="btn" href="#reservar">Solicitar acceso anticipado</a>
       <a class="btn soft js-wa" href="#reservar">Contactar por WhatsApp</a>
@@ -169,8 +168,9 @@
     <ul class="hero-stats" aria-label="Datos del análisis">
       <li><b>46</b><span>intervenciones de taller analizadas</span></li>
       <li><b>82%</b><span>del gasto fue correctivo</span></li>
-      <li><b>4</b><span>piezas monitoreadas por bus</span></li>
+      <li><b>$2,912</b><span>gastados en seis meses</span></li>
     </ul>
+    <p class="fuente">Datos de una cooperativa de Cuenca. <a href="pages/diagnostico.html">Ver el análisis</a></p>
   </div>
 
   <div class="hero-art">
@@ -234,36 +234,10 @@
     </div>
   </div>
   <div class="call-text">
-    <h2>Todo propietario de buses conoce un mensaje como este.</h2>
-    <p>Lo que sigue también es conocido: grúa, mecánico de emergencia, pasajeros que deben tomar otra unidad y un recorrido perdido.</p>
-    <p>En nuestras conversaciones con propietarios encontramos un patrón: casi siempre hubo señales previas. El conductor había notado algo inusual o la unidad acumulaba muchos kilómetros. El problema es que nadie reunía esa información a tiempo.</p>
+    <h2>¿Le ha llegado un mensaje así?</h2>
+    <p>Después vienen la grúa, el mecánico de emergencia y el recorrido perdido.</p>
+    <p>Casi siempre hubo una señal antes: una vibración, un ruido, muchos kilómetros encima. Solo que nadie la anotó a tiempo.</p>
   </div>
-</div></section>
-
-<!-- LA HOJA DE TALLER -->
-<section class="sheet-sec"><div class="wrap sheet-grid">
-  <div class="sheet-text">
-    <h2>Analizamos la bitácora de taller de una cooperativa de Cuenca</h2>
-    <p>Revisamos seis meses de registros: 46 intervenciones en 4 unidades. Digitalizamos cada registro y reemplazamos las placas por códigos (BUS-01, BUS-02…) para proteger la información.</p>
-    <p>En ese periodo se invirtieron <b>$2,912</b> en mantenimiento, y más del 80% de ese monto se destinó a reparar averías que ya se habían producido. En 32 registros no consta qué repuesto se utilizó.</p>
-    <p>El hallazgo más importante: ningún registro indica el kilometraje de la unidad al momento de la falla. Sin ese dato no es posible anticipar la siguiente. BusMetrics nace para resolver ese vacío.</p>
-    <a class="plain-link" href="pages/diagnostico.html">Ver el análisis completo</a>
-    <p class="more-read">Lea también: <a href="pages/mantenimiento-preventivo-buses.html">cuatro prácticas para pasar del mantenimiento correctivo al predictivo</a>.</p>
-  </div>
-
-  <figure class="sheet" aria-label="Recreación de algunos registros reales del cuaderno de taller">
-    <p class="sheet-title">Mantenimiento: mes 1 a 6</p>
-    <ol>
-      <li><span class="code">BUS-01</span><span class="desc">arreglo frenos <em class="circle">¿repuesto?</em></span><span class="amt">$85</span></li>
-      <li><span class="code">BUS-01</span><span class="desc">válvula de aire</span><span class="amt">$62.50</span></li>
-      <li><span class="code">BUS-02</span><span class="desc">cambio aceite y filtros</span><span class="amt">$74</span></li>
-      <li><span class="code">BUS-03</span><span class="desc">puerta no cierra</span><span class="amt">$50</span></li>
-      <li><span class="code">BUS-02</span><span class="desc">llantas delanteras</span><span class="amt">$190</span></li>
-      <li><span class="code">BUS-04</span><span class="desc">bandas / frenos</span><span class="amt">$95</span></li>
-    </ol>
-    <p class="sheet-note">¿kilometraje?</p>
-    <figcaption>Recreación de registros reales de la bitácora analizada.</figcaption>
-  </figure>
 </div></section>
 
 <!-- CÓMO FUNCIONA -->
@@ -272,38 +246,67 @@
   <div class="how-row">
     <div class="how-step">
       <p class="how-n">1</p>
-      <h3>El conductor instala la aplicación y trabaja con normalidad</h3>
-      <p>El GPS del celular registra los kilómetros de cada unidad. No es necesario llenar formularios.</p>
+      <h3>El conductor maneja como siempre</h3>
+      <p>Su celular cuenta los kilómetros del turno por GPS.</p>
     </div>
     <svg class="how-arrow" viewBox="0 0 90 40" aria-hidden="true"><path d="M4 26 C 24 6, 56 6, 80 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M70 14 L82 23 L68 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="how-step">
       <p class="how-n">2</p>
-      <h3>Ante una anomalía, la reporta con un toque</h3>
-      <p>"Vibración al frenar", "fuga de aire", "falla en la puerta". Los botones son grandes porque se usan en una parada, no frente a un escritorio.</p>
+      <h3>Si nota algo raro, toca un botón</h3>
+      <p>"Vibra al frenar", "fuga de aire", "falla la puerta".</p>
     </div>
     <svg class="how-arrow" viewBox="0 0 90 40" aria-hidden="true"><path d="M4 14 C 28 34, 58 32, 80 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M68 12 L81 15 L74 27" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="how-step">
       <p class="how-n">3</p>
-      <h3>Usted sabe qué unidad enviar al taller</h3>
-      <p>Cada bus aparece en verde, amarillo o rojo, con los kilómetros restantes estimados para frenos, válvulas, embrague y neumáticos.</p>
+      <h3>Usted lo ve al instante</h3>
+      <p>Sabe qué bus mandar al taller y qué pieza revisar.</p>
     </div>
   </div>
-  <p class="how-more">Puede conocer <a href="pages/modelo.html">el modelo estadístico que utilizamos</a> o <a href="pages/prototipo.html">probar la demostración interactiva</a>.</p>
 </div></section>
 
-<!-- NOSOTROS -->
-<section class="us"><div class="wrap us-grid">
-  <div class="polaroids">
-    <figure class="pol p1"><div class="pol-img"><img src="assets/fotos/fernando.jpg?v=2" alt="Fernando Martínez" loading="lazy" onerror="this.remove()"><span>F</span></div><figcaption>Fernando</figcaption></figure>
-    <figure class="pol p2"><div class="pol-img"><img src="assets/fotos/israel.jpg?v=2" alt="Israel Orellana" loading="lazy" onerror="this.remove()"><span>I</span></div><figcaption>Israel</figcaption></figure>
-    <figure class="pol p3"><div class="pol-img"><img src="assets/fotos/mateo.jpg?v=2" alt="Mateo Molina" loading="lazy" onerror="this.remove()"><span>M</span></div><figcaption>Mateo</figcaption></figure>
+<!-- LO QUE USTED VE -->
+<section class="ve"><div class="wrap">
+  <h2>Esto es lo que ve en su celular</h2>
+  <div class="ve-fila">
+    <figure>
+      <img src="assets/app/flota.webp" alt="Lista de buses con su porcentaje de riesgo: BUS-01 en rojo para mandar al taller, BUS-03 en amarillo y BUS-02 en verde" width="750" height="1440" loading="lazy">
+      <figcaption><b>Qué bus mandar al taller</b>Rojo, amarillo o verde. Se entiende de una mirada.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/app/bus.webp" alt="Frenos y zapatas del BUS-01 con 74 % de riesgo y el aviso de revisar antes del próximo turno" width="750" height="1440" loading="lazy">
+      <figcaption><b>Qué pieza revisar y cuándo</b>Frenos, válvulas de aire, embrague y neumáticos, parte por parte.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/app/mes.webp" alt="Resumen por mes con los trabajos de diciembre: fecha, bus, repuesto, taller y costo de cada uno" width="750" height="1440" loading="lazy">
+      <figcaption><b>En qué se gasta cada mes</b>Qué se hizo, cuánto costó, en qué taller y con qué repuesto.</figcaption>
+    </figure>
   </div>
-  <div class="letter">
-    <h2>Quiénes somos</h2>
-    <p>Somos Fernando Martínez, Israel Orellana y Mateo Molina, estudiantes de Ingeniería en Ciencias de la Computación de la Universidad Politécnica Salesiana, sede Cuenca.</p>
-    <p>BusMetrics comenzó como un proyecto de estadística aplicada. Al cuantificar lo que una sola flota destina a reparaciones de emergencia, decidimos convertirlo en una solución real. Queremos construirla junto con las primeras cooperativas, a partir de las necesidades de su operación diaria.</p>
-    <p>Si desea conversar con nosotros, escríbanos. Respondemos personalmente cada mensaje.</p>
-    <p class="hand sign">Fernando, Israel y Mateo</p>
+  <p class="ve-nota">Pantallas de la aplicación con datos de ejemplo. También funciona en la computadora. <a href="pages/prototipo.html">Pruebe la demostración</a>.</p>
+</div></section>
+
+<!-- ALCANCE -->
+<section class="alcance"><div class="wrap">
+  <h2>Qué hace y qué no hace</h2>
+  <div class="alcance-fila">
+    <div>
+      <h3>Lo que hace</h3>
+      <ul class="si">
+        <li>Cuenta los kilómetros de cada bus</li>
+        <li>Le muestra qué pieza revisar antes de que falle</li>
+        <li>Guarda cada arreglo con su costo, taller y repuesto</li>
+        <li>Separa lo preventivo de lo correctivo, mes a mes</li>
+        <li>Muestra a cada conductor su turno del día</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Lo que no hace</h3>
+      <ul class="no">
+        <li>No reemplaza a su mecánico: le dice dónde mirar primero</li>
+        <li>No garantiza que un bus nunca falle: reduce las sorpresas</li>
+        <li>No se conecta al motor ni necesita equipos en el bus</li>
+        <li>No cuenta kilómetros si el conductor cierra la aplicación o apaga la pantalla</li>
+      </ul>
+    </div>
   </div>
 </div></section>
 
@@ -312,7 +315,7 @@
   <div class="price-text">
     <h2>Menos de un dólar al día por bus</h2>
     <p class="price-lead">$25 al mes, y el primero a solo $15.</p>
-    <p>Una varada cuesta unos $50 entre grúa y asistencia, más dos horas sin recaudar. Con evitar una sola, ya recuperó dos meses de servicio.</p>
+    <p>Una varada cuesta unos $50 en grúa y asistencia, más dos horas sin recaudar. Evitar una sola paga dos meses de servicio.</p>
     <a class="plain-link" href="pages/precios.html">Ver qué incluye</a>
   </div>
   <div class="cotiza" data-cotiza>
@@ -329,12 +332,26 @@
   </div>
 </div></section>
 
+<!-- NOSOTROS -->
+<section class="us"><div class="wrap us-grid">
+  <div class="polaroids">
+    <figure class="pol p1"><div class="pol-img"><img src="assets/fotos/fernando.jpg?v=2" alt="Fernando Martínez" loading="lazy" onerror="this.remove()"><span>F</span></div><figcaption>Fernando</figcaption></figure>
+    <figure class="pol p2"><div class="pol-img"><img src="assets/fotos/israel.jpg?v=2" alt="Israel Orellana" loading="lazy" onerror="this.remove()"><span>I</span></div><figcaption>Israel</figcaption></figure>
+    <figure class="pol p3"><div class="pol-img"><img src="assets/fotos/mateo.jpg?v=2" alt="Mateo Molina" loading="lazy" onerror="this.remove()"><span>M</span></div><figcaption>Mateo</figcaption></figure>
+  </div>
+  <div class="letter">
+    <h2>Quiénes somos</h2>
+    <p>Somos estudiantes de Ingeniería en Ciencias de la Computación de la Universidad Politécnica Salesiana, en Cuenca.</p>
+    <p>Empezamos calculando cuánto pierde una flota en reparaciones de emergencia. Ahora queremos resolverlo junto con las primeras cooperativas. Escríbanos: respondemos nosotros mismos.</p>
+    <p class="hand sign">Fernando, Israel y Mateo</p>
+  </div>
+</div></section>
+
 <!-- RESERVAR -->
 <section id="reservar" class="signup"><div class="wrap signup-grid">
   <div>
     <h2>Solicite acceso anticipado</h2>
-    <p class="lead">Iniciaremos con un número limitado de flotas para acompañar de cerca la implementación en cada unidad. Déjenos sus datos y nos comunicaremos con usted por WhatsApp.</p>
-    <p class="lead">La solicitud no tiene costo ni requiere tarjeta, y no implica ningún compromiso.</p>
+    <p class="lead">Empezamos con pocas flotas, para acompañar a cada una de cerca. Déjenos sus datos y le escribimos por WhatsApp. No cuesta nada y no lo compromete.</p>
     <p class="or-wa">¿Prefiere hablar directamente? <a class="js-wa" href="#reservar">Contáctenos por WhatsApp</a></p>
   </div>
   <form class="form" id="lead-form" novalidate>
@@ -358,8 +375,8 @@
 <footer><div class="wrap foot">
   <div><img src="assets/logo.svg" alt="BusMetrics" class="foot-logo" width="1900" height="340" loading="lazy"><p>Cuenca, Ecuador.</p></div>
   <div><h3>BusMetrics</h3><a href="#como">Cómo funciona</a><a href="pages/prototipo.html">Demostración</a><a href="pages/precios.html">Precios</a></div>
-  <div><h3>Recursos</h3><a href="pages/diagnostico.html">Análisis de datos</a><a href="pages/modelo.html">Modelo estadístico</a><a href="pages/mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a><a href="pages/equipo.html">Quiénes somos</a></div>
+  <div><h3>Recursos</h3><a href="pages/diagnostico.html">Análisis de datos</a><a href="pages/mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a><a href="pages/equipo.html">Quiénes somos</a></div>
 </div></footer>
-<script src="js/main.js?v=8" defer></script>
+<script src="js/main.js?v=9" defer></script>
 </body>
 </html>

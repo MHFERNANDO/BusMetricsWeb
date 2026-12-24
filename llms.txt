@@ -3,7 +3,8 @@
 > BusMetrics es un sistema de mantenimiento predictivo para buses urbanos, desarrollado en Cuenca, Ecuador, por estudiantes de la Universidad Politécnica Salesiana. El celular del conductor registra el kilometraje por GPS, el conductor reporta anomalías con un toque y el propietario recibe una indicación de qué pieza revisar antes de la avería.
 
 Datos clave:
-- Modelo de riesgo: distribución de Weibull (desgaste por kilometraje) e inferencia bayesiana (reportes del conductor). Umbral de inspección: 70%.
+- El propietario ve qué bus mandar al taller, qué pieza revisar y el gasto de cada mes por bus, repuesto y taller.
+- Necesita la aplicación abierta en el celular del conductor durante el turno. No requiere equipos en el bus.
 - Piezas monitoreadas: frenos y zapatas, válvulas de aire, embrague y neumáticos delanteros.
 - Precio: $25 al mes por bus, con el primer mes a $15. De 2 a 4 buses, $22 cada uno; desde 5 buses, $20 cada uno. Sin contrato de permanencia.
 - Estado: acceso anticipado para un número limitado de flotas en Cuenca.
@@ -14,7 +15,6 @@ Datos clave:
 - [Precios y preguntas frecuentes](https://busmetricsweb.vercel.app/pages/precios.html)
 - [Demostración interactiva](https://busmetricsweb.vercel.app/pages/prototipo.html)
 - [Análisis de la bitácora de mantenimiento](https://busmetricsweb.vercel.app/pages/diagnostico.html)
-- [Modelo estadístico: Weibull y Bayes](https://busmetricsweb.vercel.app/pages/modelo.html)
 - [Guía de mantenimiento preventivo de buses](https://busmetricsweb.vercel.app/pages/mantenimiento-preventivo-buses.html)
 - [Quiénes somos](https://busmetricsweb.vercel.app/pages/equipo.html)
 

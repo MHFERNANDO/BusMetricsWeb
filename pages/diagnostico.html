@@ -38,7 +38,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/styles.css?v=8">
+<link rel="stylesheet" href="../css/styles.css?v=9">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -81,12 +81,34 @@
     <span class="menu-sep" aria-hidden="true"></span>
     <a class="sec" href="mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a>
     <a class="sec" href="diagnostico.html">Análisis de datos</a>
-    <a class="sec" href="modelo.html">Modelo estadístico</a>
     <a class="sec" href="equipo.html">Quiénes somos</a>
     <a class="btn" href="precios.html#reservar">Solicitar acceso anticipado</a>
   </div>
 </div></header>
 <div class="page-head"><div class="wrap"><h1>Análisis de la bitácora de mantenimiento</h1><p>Antes de desarrollar el sistema, analizamos seis meses de registros de una flota urbana de Cuenca: 46 intervenciones. Para proteger la información, reemplazamos placas y nombres por códigos (BUS-01 a BUS-04).</p></div></div><main>
+<!-- LA HOJA DE TALLER -->
+<section class="sheet-sec"><div class="wrap sheet-grid">
+  <div class="sheet-text">
+    <h2>Así se ve hoy el cuaderno de un taller</h2>
+    <p>Revisamos seis meses de una cooperativa de Cuenca: 46 arreglos y <b>$2,912</b> gastados. Más del 80% se fue en reparar lo que ya se había dañado.</p>
+    <p>Ningún registro decía cuántos kilómetros tenía el bus. Sin ese dato, no hay cómo saber cuándo falla lo siguiente.</p>
+  </div>
+
+  <figure class="sheet" aria-label="Recreación de algunos registros reales del cuaderno de taller">
+    <p class="sheet-title">Mantenimiento: mes 1 a 6</p>
+    <ol>
+      <li><span class="code">BUS-01</span><span class="desc">arreglo frenos <em class="circle">¿repuesto?</em></span><span class="amt">$85</span></li>
+      <li><span class="code">BUS-01</span><span class="desc">válvula de aire</span><span class="amt">$62.50</span></li>
+      <li><span class="code">BUS-02</span><span class="desc">cambio aceite y filtros</span><span class="amt">$74</span></li>
+      <li><span class="code">BUS-03</span><span class="desc">puerta no cierra</span><span class="amt">$50</span></li>
+      <li><span class="code">BUS-02</span><span class="desc">llantas delanteras</span><span class="amt">$190</span></li>
+      <li><span class="code">BUS-04</span><span class="desc">bandas / frenos</span><span class="amt">$95</span></li>
+    </ol>
+    <p class="sheet-note">¿kilometraje?</p>
+    <figcaption>Recreación de registros reales de la bitácora analizada.</figcaption>
+  </figure>
+</div></section>
+
 <section><div class="wrap"><h2>Indicadores principales</h2>
 <div class="table-scroll"><table class="stack"><thead><tr><th>Indicador</th><th>Valor</th><th>Impacto</th></tr></thead><tbody>
 <tr><td data-label="Indicador">Intervenciones sin nota preventiva</td><td class="tag" data-label="Valor">58.7% (27/46)</td><td data-label="Impacto">Más de la mitad sin inspección previa.</td></tr>
@@ -108,6 +130,6 @@
 <footer><div class="wrap foot">
   <div><img src="../assets/logo.svg" alt="BusMetrics" class="foot-logo" width="1900" height="340" loading="lazy"><p>Cuenca, Ecuador.</p></div>
   <div><h3>BusMetrics</h3><a href="../index.html#como">Cómo funciona</a><a href="prototipo.html">Demostración</a><a href="precios.html">Precios</a></div>
-  <div><h3>Recursos</h3><a href="diagnostico.html">Análisis de datos</a><a href="modelo.html">Modelo estadístico</a><a href="mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a><a href="equipo.html">Quiénes somos</a></div>
-</div></footer><script src="../js/main.js?v=8" defer></script>
+  <div><h3>Recursos</h3><a href="diagnostico.html">Análisis de datos</a><a href="mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a><a href="equipo.html">Quiénes somos</a></div>
+</div></footer><script src="../js/main.js?v=9" defer></script>
 </body></html>

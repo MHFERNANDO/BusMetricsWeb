@@ -42,7 +42,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/styles.css?v=8">
+<link rel="stylesheet" href="../css/styles.css?v=9">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -118,7 +118,6 @@
     <span class="menu-sep" aria-hidden="true"></span>
     <a class="sec" href="mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a>
     <a class="sec" href="diagnostico.html">Análisis de datos</a>
-    <a class="sec" href="modelo.html">Modelo estadístico</a>
     <a class="sec" href="equipo.html">Quiénes somos</a>
     <a class="btn" href="precios.html#reservar">Solicitar acceso anticipado</a>
   </div>
@@ -145,19 +144,19 @@
 
 <h2>Por qué el kilometraje es el dato clave</h2>
 <p>Piezas como las zapatas de freno, las válvulas de aire o el embrague se desgastan con el uso, no con el calendario. Por eso el indicador más útil para anticipar una falla es la cantidad de kilómetros recorridos desde el último cambio.</p>
-<p>Con ese dato se puede aplicar la distribución de Weibull, un modelo estadístico de confiabilidad. En el caso de los frenos de una de las unidades analizadas, con 14,500 km desde el último cambio y una vida característica de 16,000 km, la probabilidad estimada de falla es de <b>54.6%</b>. Sin el kilometraje, ese cálculo es imposible.</p>
+<p>Con ese dato ya se puede estimar el riesgo. En una de las unidades analizadas, con 14,500 km desde el último cambio de zapatas, la probabilidad de falla de los frenos era de alrededor del <b>55%</b>. Sin el kilometraje, ese cálculo es imposible.</p>
 
 <h2>Cuatro prácticas para pasar de correctivo a predictivo</h2>
 <ol class="steps">
 <li><b>Registrar el kilometraje en cada intervención.</b> Es la base para calcular la vida útil real de cada pieza en su propia flota.</li>
 <li><b>Anotar el repuesto y su marca.</b> Permite comparar proveedores y detectar piezas que duran menos de lo esperado.</li>
-<li><b>Escuchar al conductor.</b> Una vibración al frenar o un ruido de aire son señales tempranas. En el caso analizado, el reporte de vibración elevó el riesgo estimado de los frenos de 54.6% a <b>77.9%</b> mediante inferencia bayesiana.</li>
+<li><b>Escuchar al conductor.</b> Una vibración al frenar o un ruido de aire son señales tempranas. En el caso analizado, el reporte de vibración elevó el riesgo estimado de los frenos del 55% al <b>78%</b>.</li>
 <li><b>Definir un umbral de inspección.</b> Por ejemplo, enviar la unidad a revisión cuando el riesgo estimado de una pieza supere el 70%, antes del siguiente turno.</li>
 </ol>
 
 <h2>Cómo lo automatiza BusMetrics</h2>
-<p>BusMetrics registra el kilometraje de cada unidad mediante el GPS del celular del conductor, recibe sus reportes con un solo toque y calcula el riesgo de cada pieza con los modelos descritos. El propietario ve el estado de cada bus en verde, amarillo o rojo, junto con los kilómetros restantes estimados para frenos, válvulas, embrague y neumáticos.</p>
-<p>Puede revisar <a href="diagnostico.html">el análisis completo de la bitácora</a>, conocer <a href="modelo.html">el modelo estadístico</a> o probar la <a href="prototipo.html">demostración interactiva</a>.</p>
+<p>BusMetrics registra el kilometraje de cada unidad mediante el GPS del celular del conductor, recibe sus reportes con un solo toque y calcula el riesgo de cada pieza. El propietario ve el estado de cada bus en verde, amarillo o rojo, junto con los kilómetros restantes estimados para frenos, válvulas, embrague y neumáticos.</p>
+<p>Puede revisar <a href="diagnostico.html">el análisis completo de la bitácora</a> o probar la <a href="prototipo.html">demostración interactiva</a>.</p>
 
 <div class="demo-cta"><div><h2>Anticipe las averías de su flota</h2><p>Solicite acceso anticipado sin costo ni compromiso.</p></div><a class="btn" href="precios.html#reservar">Solicitar acceso</a></div>
 </div></article>
@@ -165,6 +164,6 @@
 <footer><div class="wrap foot">
   <div><img src="../assets/logo.svg" alt="BusMetrics" class="foot-logo" width="1900" height="340" loading="lazy"><p>Cuenca, Ecuador.</p></div>
   <div><h3>BusMetrics</h3><a href="../index.html#como">Cómo funciona</a><a href="prototipo.html">Demostración</a><a href="precios.html">Precios</a></div>
-  <div><h3>Recursos</h3><a href="diagnostico.html">Análisis de datos</a><a href="modelo.html">Modelo estadístico</a><a href="mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a><a href="equipo.html">Quiénes somos</a></div>
-</div></footer><script src="../js/main.js?v=8" defer></script>
+  <div><h3>Recursos</h3><a href="diagnostico.html">Análisis de datos</a><a href="mantenimiento-preventivo-buses.html">Guía de mantenimiento preventivo</a><a href="equipo.html">Quiénes somos</a></div>
+</div></footer><script src="../js/main.js?v=9" defer></script>
 </body></html>

@@ -58,32 +58,30 @@
   var WHATSAPP='593983113942';
 
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var weibull=function(t,beta,eta){return 1-Math.exp(-Math.pow(t/eta,beta));};
-  var bayes=function(prior,sf,sn){var n=sf*prior;return n/(n+sn*(1-prior));};
 
   // ===== Demo del hero: el celular del chofer (caso BUS-01, frenos) =====
   var hd=document.getElementById('hero-demo');
   if(hd){
-    var KM=14500,BETA=2.4,ETA=16000,SF=0.85,SN=0.29;
+    // Valores de ejemplo de la demostración
+    var KM=14500,NORMAL=55,REPORTE=78;
     var kmEl=document.getElementById('hd-km'),bar=document.getElementById('hd-bar'),
         riskEl=document.getElementById('hd-risk'),notif=document.getElementById('hd-notif'),
         nRisk=document.getElementById('hd-notif-risk');
     var show=function(km,p){
       kmEl.textContent=Math.round(km).toLocaleString('en-US');
-      riskEl.textContent=Math.round(p*100)+'%';
-      bar.style.width=Math.min(100,p*100)+'%';
-      bar.classList.toggle('crit',p>=0.7);
+      riskEl.textContent=Math.round(p)+'%';
+      bar.style.width=Math.min(100,p)+'%';
+      bar.classList.toggle('crit',p>=70);
     };
-    var base=weibull(KM,BETA,ETA),post=bayes(base,SF,SN);
-    if(reduce){show(KM,base);}else{
+    if(reduce){show(KM,NORMAL);}else{
       var t0=null;
       var step=function(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1600),e=1-Math.pow(1-k,3),km=KM*e;
-        show(km,weibull(km,BETA,ETA));if(k<1)requestAnimationFrame(step);};
+        show(km,NORMAL*e*e);if(k<1)requestAnimationFrame(step);};
       requestAnimationFrame(step);
     }
-    nRisk.textContent=Math.round(post*100)+'%';
-    document.getElementById('hd-report').addEventListener('click',function(){show(KM,post);notif.classList.add('show');});
-    document.getElementById('hd-ok').addEventListener('click',function(){show(KM,base);notif.classList.remove('show');});
+    nRisk.textContent=REPORTE+'%';
+    document.getElementById('hd-report').addEventListener('click',function(){show(KM,REPORTE);notif.classList.add('show');});
+    document.getElementById('hd-ok').addEventListener('click',function(){show(KM,NORMAL);notif.classList.remove('show');});
   }
 
   // ===== Botones de WhatsApp =====
@@ -96,8 +94,8 @@
 
   // ===== Chat flotante de WhatsApp =====
   (function(){
-    var css=document.querySelector('link[href$="css/styles.css"]');
-    var base=css?css.getAttribute('href').replace('css/styles.css',''):'';
+    var css=document.querySelector('link[href*="css/styles.css"]');
+    var base=css?css.getAttribute('href').replace(/css\/styles\.css.*$/,''):'';
     var waURL=function(t){return WHATSAPP?'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t):base+'pages/precios.html#reservar';};
     var hora=function(){var d=new Date();return d.getHours()+':'+('0'+d.getMinutes()).slice(-2);};
     var ICON='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 2 6.7L3.2 29l7-2c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.5S23 3 16 3zm0 22.9c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.4S21.8 25.9 16 25.9zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>';
@@ -215,35 +213,27 @@
     });
   });
 
-  // Calculadora Weibull + Bayes
-  var calc=document.getElementById('calc');
-  if(calc){
-    var $=function(id){return document.getElementById(id);};
-    var run=function(){
-      var t=+$('c-t').value,b=+$('c-b').value,e=+$('c-e').value,sf=+$('c-sf').value,sn=+$('c-sn').value;
-      if(!(e>0&&b>0&&t>=0)){return;}
-      var F=1-Math.exp(-Math.pow(t/e,b));
-      var num=sf*F,den=num+sn*(1-F),P=den>0?num/den:0;
-      $('o-w').textContent=(F*100).toFixed(1)+'%';
-      $('o-b').textContent=(P*100).toFixed(1)+'%';
-      $('o-s').textContent=P>=0.7?'Inspección inmediata':(F>=0.5?'Preventivo':'Óptimo');
-    };
-    calc.addEventListener('input',run);run();
-  }
-
   // Prototipo: flota simulada
   var fleet=document.getElementById('fleet');
   if(fleet){
-    var parts=[['Frenos y zapatas',16000,2.4],['Válvulas de aire',30000,2.0],['Embrague',45000,2.2],['Neumáticos delanteros',40000,2.6]];
+    // Riesgo de ejemplo (en %) cada 1.000 km de uso, sin y con reporte del conductor
+    var parts=[
+      {n:'Frenos y zapatas',limite:17300,normal:[0,0,1,2,4,6,9,13,17,22,28,33,39,46,52,58,63,69,73,78,82,85,88,91,93,95,96,97,98,98,99,99,99,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100],reporte:[0,0,2,5,10,16,23,30,38,46,53,60,66,71,76,80,83,86,89,91,93,94,96,97,97,98,99,99,99,99,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100]},
+      {n:'Válvulas de aire',limite:32900,normal:[0,0,0,1,2,3,4,5,7,9,11,13,15,17,20,22,25,27,30,33,36,39,42,44,47,50,53,56,58,61,63,66,68,70,72,74,76,78,80,82,83,85,86,87,88,89,90,91,92,93,94,94,95,96,96,97,97,97,98,98,98],reporte:[0,0,1,3,5,8,11,14,18,22,26,30,34,38,42,45,49,53,56,59,62,65,68,70,72,75,77,79,80,82,83,85,86,87,88,89,90,91,92,93,94,94,95,95,96,96,97,97,97,98,98,98,98,98,99,99,99,99,99,99,99]},
+      {n:'Embrague',limite:49000,normal:[0,0,0,0,0,1,1,2,2,3,4,4,5,6,7,9,10,11,12,14,15,17,19,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,61,63,65,67,68,70,72,73,75,76,78,79,80,81,83,84,85],reporte:null},
+      {n:'Neumáticos delanteros',limite:43000,normal:[0,0,0,0,0,0,1,1,2,2,3,3,4,5,6,8,9,10,12,13,15,17,19,21,23,26,28,30,33,35,38,40,43,45,48,51,53,56,58,61,63,66,68,70,72,74,76,78,80,82,83,85,86,87,89,90,91,92,93,94,94],reporte:null}
+    ];
     var buses=['BUS-01','BUS-02','BUS-03','BUS-04'].map(function(n,i){
       return {name:n,km:[14500,6200,9800,3100][i],since:0,alert:''};
     });
     var sel=0;
     var symptom={'Vibración en frenos':'Frenos y zapatas','Fuga o ruido de aire':'Válvulas de aire'};
-    var risk=function(b,p){var r=weibull(b.km-b.since,p[2],p[1]);
-      return symptom[b.alert]===p[0]?bayes(r,0.85,0.29):r;};
+    var risk=function(b,p){
+      var t=symptom[b.alert]===p.n&&p.reporte?p.reporte:p.normal,k=Math.min((b.km-b.since)/1000,t.length-1),i=Math.floor(k);
+      return i>=t.length-1?t[i]:t[i]+(t[i+1]-t[i])*(k-i);
+    };
     var state=function(b){var m=Math.max.apply(null,parts.map(function(p){return risk(b,p);}));
-      return m>=0.7?['crit','Alerta crítica']:(m>=0.4?['warn','Preventivo']:['ok','Óptimo']);};
+      return m>=70?['crit','Mandar al taller']:(m>=40?['warn','Preventivo']:['ok','Óptimo']);};
     var render=function(){
       fleet.innerHTML='';
       buses.forEach(function(b,i){
@@ -255,12 +245,12 @@
       var b=buses[sel],h='<h3>'+b.name+'</h3>';
       if(b.alert){h+='<p class="tag" style="margin:6px 0 12px">Reporte del conductor: '+b.alert+'</p>';}
       parts.forEach(function(p,j){
-        var r=risk(b,p),left=Math.max(0,Math.round(p[1]-(b.km-b.since)));
-        h+='<div><b>'+p[0]+'</b> · riesgo '+(r*100).toFixed(0)+'% · quedan ~'+left.toLocaleString('es')+' km</div><div class="bar"><i style="width:'+Math.min(100,r*100)+'%"></i></div>';
+        var r=risk(b,p),left=r>=70?0:Math.max(0,p.limite-(b.km-b.since));
+        h+='<div><b>'+p.n+'</b> · riesgo '+Math.round(r)+'%<br><small>'+(left?'Revisar en unos '+left.toLocaleString('es')+' km':'Revisar antes del próximo turno')+'</small></div><div class="bar '+(r>=70?'crit':r>=40?'warn':'ok')+'-b"><i style="width:'+Math.min(100,r)+'%"></i></div>';
       });
-      h+='<button class="btn" id="reset">Completar mantenimiento y reiniciar contadores</button>';
+      h+='<button class="btn" id="reset">Registrar mantenimiento</button>';
       document.getElementById('inspector').innerHTML=h;
-      document.getElementById('reset').onclick=function(){b.since=b.km;b.alert='';render();msg('Contadores de '+b.name+' reiniciados.');};
+      document.getElementById('reset').onclick=function(){b.since=b.km;b.alert='';render();msg('Listo: '+b.name+' vuelve a empezar de cero.');};
       document.getElementById('odo').textContent=buses[pbus.selectedIndex].km.toLocaleString('es')+' km';
     };
     var pbus=document.getElementById('p-bus'),pm=document.getElementById('p-msg');
